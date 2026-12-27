@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-Home Plan, 53/52 × 68/67 ft</title>
+<style>
+  :root{--ink:#1d2733;--soft:#5b6875;--line:#d5dbe1;--paper:#fff;--bg:#eef1f4;--accent:#1f5f8b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+  main{max-width:1320px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:24px;margin:0 0 4px;text-wrap:balance} h2{font-size:16px;margin:0 0 8px}
+  p{margin:0} .sub{color:var(--soft)}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  button{font:inherit;padding:7px 14px;border:1px solid #b9c3cc;background:var(--paper);color:var(--ink);border-radius:6px;cursor:pointer}
+  button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:focus-visible{outline:3px solid #8fc1e3;outline-offset:1px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+  .sheet,.box{background:var(--paper);border:1px solid var(--line);border-radius:8px}
+  .sheet{overflow-x:auto;padding:8px} .sheet svg{display:block;width:100%;min-width:680px;height:auto}
+  .left{display:grid;gap:16px;min-width:0} .left>*{min-width:0}
+  #calc td:nth-child(2){text-align:left;white-space:normal;padding-left:14px} #calc td:last-child{white-space:nowrap}
+  #calc tr.h td,#pos tr.h td{text-align:left;font-weight:600;padding-top:14px;color:var(--accent)}
+  aside{display:grid;gap:16px} .box{padding:14px 16px}
+  table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  td,th{padding:4px 0 4px 6px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+  td:first-child{padding-left:0}
+  td:last-child,td:nth-child(2),td:nth-child(3){text-align:right;white-space:nowrap} tr.t td{font-weight:600;border-bottom:0}
+  .box ul{margin:0;padding-left:18px} .box li{margin:4px 0}
+  svg text{font-family:"Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+  @media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+  @media print{body{background:#fff}.bar{display:none}aside{margin-top:16px}.box{break-inside:avoid}.grid{display:block}.left{display:block}#calc{margin-top:16px;break-inside:auto}.sheet{border:0}.sheet svg{min-width:0;max-height:88vh}}
+</style>
+</head>
+<body><main>
+<h1>3-home plan</h1>
+<p class="sub">Land: north 53 ft, south 52 ft, east 67 ft, west 68 ft. About <span id="land"></span>.</p>
+<div class="bar">
+  <button id="b-g">Ground floor</button><button id="b-u">Upper floor</button>
+  <button id="b-f">Furniture</button><button id="b-d">Outside dimensions</button><button id="b-s">Scale</button><button id="b-p">Print</button>
+</div>
+<div class="grid"><div class="left"><div class="sheet" id="plan"></div><section class="box" id="calc"></section><section class="box" id="pos"></section></div><aside id="side"></aside></div>
+</main>
+<script>
+// Feet. Origin = north-west corner of the land; x runs east, y runs south.
+const LAND=[[0,0],[53,0],[52,67],[0,68]];
+// East wall of Homes 2 and 3, outside face: runs parallel to the slanted east land line, 1 ft inside it.
+// Rooms on that side are written with their east edge at x = 51 and then stretched to this line.
+const EAST=y=>52-y/67;
+const HOMES=[
+ {id:1,name:'Home 1',x:1,y:6,size:"23' wide land",bld:"Building 44' long, 22' wide, + 1' gap on the west",color:'#dcebf5',outline:[[1,6],[23,6],[23,50],[1,50]],rooms:[
+  ['Room 1 (living / guest)',0,0,15,10,'sofa'],['Own stair',15,0,7,13.5,'none'],['Lobby',10.25,10,4.75,3.5,'none'],
+  ['Room 2',0,10,10.25,13,'bed'],['Dining',10.25,13.5,11.75,9.5,'dineS'],['Kitchen',13.5,23,8.5,9.25,'kitE'],['Hall',7,23,6.5,9.25,'hall'],
+  ['Common bath',0,23,7,4.75,'bath'],['Attached bath',0,27.75,7,4.5,'bath'],['Room 3',0,32.25,10.25,11.75,'bedL'],['Room 4',10.25,32.25,11.75,11.75,'bedN']]},
+ {id:2,name:'Home 2',x:28,y:6,size:"25' wide land",bld:"Building 41' long, 23'-11\" wide at the front and 23'-4\" at the back, with the common stair in its south-west corner, + 1' gap on the east",color:'#e3f0e1',outline:[[28,6],[EAST(6),6],[EAST(47),47],[39.5,47],[39.5,53],[35,53],[35,39],[28,39]],rooms:[
+  ['Room 1 (living / guest)',0,0,11.5,10,'sofaW'],['Room 2',11.5,0,11.5,13,'bed'],
+  ['Dining hall',0,10,11.5,13,'dine'],['Room 3',11.5,13,11.5,9.75,'bedN'],['Common bath',11.5,22.75,11.5,4.25,'bath'],
+  ['Attached bath',11.5,27,11.5,4.25,'bath'],['Kitchen',0,23,7,10,'kit'],['Passage',7,23,4.5,24,'hall'],['Room 4',11.5,31.25,11.5,9.75,'bedN']]},
+ {id:3,name:'Home 3',x:11,y:48,size:'L-shape',color:'#f8ead6',outline:[[39.5,47],[EAST(47),47],[EAST(66),66],[11,66],[11,53],[39.5,53]],rooms:[
+  ['Dining',10.5,5,6.5,8,'hall'],['Living',17,5,11.5,13,'liv'],['Room 1',0,5,10.5,13,'bedW'],['Room 2',28.5,8,11.5,10,'bedN'],['Passage',28.5,4.25,4,3.75,'hall'],
+  ['Kitchen',28.5,-1,11.5,5.25,'kitN'],['Bath 1',10.5,13,6.5,5,'bath'],['Bath 2',32.5,4.25,7.5,3.75,'bath']]}
+];
+// Room rectangles above run to wall lines. clear() takes off the 6 in walls: outside walls stand fully
+// inside the home (0.5 ft), inside walls are shared by two rooms (0.25 ft each).
+// Home 3 uses Home 2's south wall at y = 47, so nothing is taken off there. Walls beside the common stair are shared. Its wall at x = 28 stands fully
+// on the east side of the line, to keep the internal road clear.
+const WALL=.5;
+function clear(H,q){
+  const x=H.x+q[1],y=H.y+q[2],X=x+q[3],Y=y+q[4],xs=H.outline.map(o=>o[0]),ys=H.outline.map(o=>o[1]),h=WALL/2;
+  const w=x==Math.min(...xs)||x==28?WALL:h,e=X==28?0:X==Math.max(...xs)?WALL:h,b=(H.id!=2&&Y==Math.max(...ys))||(H.id==2&&Y==47&&X==51)?WALL:h;
+  const n=H.id==3?(y==47?0:y==53&&x<28?WALL:h):(y==Math.min(...ys)?WALL:h);
+  if(X==51){ // slanted east wall: w is the average width, so w x h is the exact area
+    const a=EAST(y+n)-WALL,c=EAST(Y-b)-WALL;
+    return {x:x+w,y:y+n,w:(a+c)/2-x-w,h:Y-y-n-b,east:[a,c]};
+  }
+  return {x:x+w,y:y+n,w:X-x-w-e,h:Y-y-n-b};
+}
+const built=H=>Math.abs(H.outline.reduce((t,q,i)=>{const n=H.outline[(i+1)%H.outline.length];return t+q[0]*n[1]-n[0]*q[1]},0))/2;
+const inside=H=>H.rooms.reduce((t,q)=>{const c=clear(H,q);return t+c.w*c.h},0);
+const COW={x:1,y:56.75,w:10,h:10};
+// Common stair of Home 2 and 3: a 7 x 14 ft block (to wall lines) inside the land of Home 2 and 3, not in the road.
+// Two flights with a middle landing at the north end; the common entry is at the south end, below the stair.
+const STAIR={x:28,y:39,w:7,h:14}, STAIR2={x:28.5,y:39.25,w:6.25,h:13.5,flight:3,y0:42.25,treads:8,tread:5/6}, ROAD=5, ROAD_END=53;
+const ROADPOLY=[[23,ROAD],[28,ROAD],[28,ROAD_END],[23,ROAD_END]];
+// Land of each home, including its open gaps. The back path and open space lie in Home 1's area but are counted apart.
+// The common stair block lies between Home 2 and Home 3 and is shared half and half.
+const SOUTH=x=>68-x/52, LANDEAST=y=>53-y/67;
+const PLOTS=[
+ [[0,ROAD],[23,ROAD],[23,ROAD_END],[11,ROAD_END],[11,SOUTH(11)],[0,68]],
+ [[28,ROAD],[LANDEAST(ROAD),ROAD],[LANDEAST(47),47],[39.5,47],[39.5,53],[35,53],[35,39],[28,39]],
+ [[39.5,47],[LANDEAST(47),47],[52,67],[11,SOUTH(11)],[11,ROAD_END],[39.5,ROAD_END]]];
+const COWPATH=22*3+10*3.75;
+// Home 1 stair: two flights inside its 7 x 13 ft stair room
+const STAIR1={x:16.25,y:6.5,w:6.25,h:12.75,flight:3,y0:6.5+(12.75-20/3)/2,treads:8,tread:5/6};
+// [wall, fixed coordinate, start, width, swing (+1 east/south), hinge at end?] in land feet
+const DOORS=[
+ ['V',16,6.6,2.6,-1,0],['H',16,12,3,-1,0],['V',11.25,21,3,-1,0],['V',8,30.9,2.5,-1,0],['H',29,17,2.75,1,0],
+ ['H',38.25,8.3,2.6,1,0],['H',38.25,11.55,2.6,1,0],['H',38.25,3.6,2.5,-1,0],
+ ['H',16,33,3,-1,0],['V',39.5,16.25,2.5,1,0],['V',39.5,25.8,2.7,1,0],['V',39.5,29.4,2.5,1,0],
+ ['V',35,34,2.6,-1,0],['V',39.5,37.5,2.5,1,0],['H',37.25,40.5,2.5,-1,0],
+ ['V',21.5,57.9,2.8,-1,0],['V',39.5,56.5,2.7,1,0],['V',43.5,52.9,2.5,1,0],['H',52.25,40.2,2.5,-1,0],['H',61,22.2,2.5,1,0]];
+// Openings without a door: [wall, fixed coordinate, start, width]
+const OPEN=[['H',19.5,11.7,3.8],['H',29,11.6,2.6],['V',28.25,54.2,6.4],['V',39.5,53.3,2.4],['H',29,35.3,3.9]];
+const ENTRY={
+ g:[['H',6,16.4,3,1,0],['V',23,20,3,-1,0],['H',6,35.5,3,1,1],['V',28,49.4,3,1,1],['V',35,49.6,2.7,1,0],['H',53.0001,31.5,3,1,0]],
+ u:[['V',35,49.6,2.7,1,0],['H',53.0001,31.5,3,1,0]]};
+const WINDOWS=[
+ ['H',6,6,5],['V',1,9,4],['V',23,11,3],['V',1,21,4],['V',23,24.3,3],['V',23,31.5,4],['V',1,30.8,1.5],['V',1,35.4,1.5],
+ ['V',1,42,4],['H',50,3.5,5],['H',50,14,5],['V',23,42,4],
+ ['H',6,29.5,4.5],['H',6,43,5],['V',28,9,4],['V',51,10,4],['V',51,21.5,4],['V',51,30,1.5],['V',51,34.3,1.5],['V',51,41,4],['V',28,18,4],['V',28,23.6,4],['V',28,32,4],['V',28,43.5,3],['H',53,23,4],
+ ['H',53,14,5],['H',66,13,6],['H',66,23.8,2],['H',66,31.5,5],['H',66,43,5],['V',51,59,4],['V',51,53.3,1.6],['V',51,48,3]];
+
+const S=14, st={floor:'g',furn:true,dims:true,scale:true};
+const p=v=>+(v*S).toFixed(2);
+const ft=v=>{let i=Math.round(v*12-1e-6);return Math.floor(i/12)+"'"+(i%12?'-'+i%12+'"':'')};
+const poly=a=>Math.abs(a.reduce((s,q,i)=>{const n=a[(i+1)%a.length];return s+q[0]*n[1]-n[0]*q[1]},0))/2;
+const rect=(x,y,w,h,a='')=>`<rect x="${p(x)}" y="${p(y)}" width="${p(w)}" height="${p(h)}" ${a}/>`;
+const line=(a,b,c,d,s='')=>`<line x1="${p(a)}" y1="${p(b)}" x2="${p(c)}" y2="${p(d)}" ${s}/>`;
+const text=(x,y,t,z=11,o={})=>`<text x="${p(x)}" y="${p(y)}" font-size="${z}" text-anchor="middle" dominant-baseline="middle" font-weight="${o.b?600:400}" ${o.r?`transform="rotate(${o.r} ${p(x)} ${p(y)})"`:''} ${o.halo?`stroke="${o.halo}" stroke-width="4" paint-order="stroke" stroke-linejoin="round"`:''} ${o.c?`style="fill:${o.c}"`:''}>${t}</text>`;
+
+const MID={V:{1:1.25,22:21.75,23:22.75,28:28.25,51:50.75,11:11.25},H:{6:6.25,50:49.75,53:53.25,66:65.75}},mid=(w,a)=>MID[w][a]||a;
+function door([w,at,from,len,sw,end]){
+  at=mid(w,at);
+  const h=end?from+len:from,o=end?from:from+len,P=(a,b)=>w=='V'?[a,b]:[b,a];
+  const H=P(at,h),J=P(at,o),L=P(at+sw*len,h);
+  const c=(L[0]-H[0])*(J[1]-H[1])-(L[1]-H[1])*(J[0]-H[0]);
+  return line(...H,...J,'stroke="#fff" stroke-width="8"')+line(...H,...L,'stroke="#1d2733" stroke-width="1.8"')+
+   `<path d="M${p(L[0])} ${p(L[1])}A${p(len)} ${p(len)} 0 0 ${c>0?1:0} ${p(J[0])} ${p(J[1])}" fill="none" stroke="#7b8894"/>`;
+}
+function win([w,at,from,len]){
+  const east=w=='V'&&at==51;at=mid(w,at);
+  const a=east?[EAST(from)-.25,from,EAST(from+len)-.25,from+len]:w=='V'?[at,from,at,from+len]:[from,at,from+len,at];
+  return line(...a,'stroke="#fff" stroke-width="7.4"')+line(...a,'stroke="#2b86c5" stroke-width="3"');
+}
+function furn(k,x,y,w,h){
+  const a='fill="#fff" fill-opacity=".65" stroke="#9aa7b2"';
+  const bed=(bx,by,bw,bh)=>rect(bx,by,bw,bh,a+' rx="3"')+rect(bx+.3,by+bh-1.4,bw-.6,1.1,a+' rx="3"');
+  const north=y<10;
+  switch(k){
+   case'bed':return north?rect(x+w/2-2.5,y+1,5,6.5,a+' rx="3"')+rect(x+w/2-2.2,y+1.2,4.4,1.1,a+' rx="3"'):bed(x+w/2-2.5,y+h-7.5,5,6.5);
+   case'bedS':return bed(x+.6,y+h-7,3.2,6.3);
+   case'sofa':return rect(x+1,y+1,7,2.4,a+' rx="4"')+rect(x+1,y+4,2.4,4.5,a+' rx="4"');
+   case'bedW':return bed(x+.6,y+h-7.1,5,6.5);
+   case'bedL':return bed(x+.2,y+h-7,4.8,6.5);
+   case'bedN':return rect(x+w-5.8,y+1.2,5,6.4,a+' rx="3"')+rect(x+w-5.5,y+1.4,4.4,1.1,a+' rx="3"');
+   case'dineS':return rect(x+w/2-2.4,y+h-3.6,4.8,2,a+' rx="3"')+[0,1,2].map(i=>rect(x+w/2-2+i*1.6,y+h-4.6,.9,.8,a)+rect(x+w/2-2+i*1.6,y+h-1.5,.9,.8,a)).join('');
+   case'kitS':return rect(x+.3,y+.4,1.7,h-.8,a);
+   case'sofaW':return rect(x+.5,y+1,2.3,7,a+' rx="4"');
+   case'sofa3':return rect(x+10,y+.6,5.3,2.2,a+' rx="4"');
+   case'dine':return rect(x+w/2-1.6,y+h/2+.3,3.2,5,a+' rx="3"')+[0,1,2].map(i=>rect(x+w/2-2.8,y+h/2+.7+i*1.5,.9,1,a)+rect(x+w/2+1.9,y+h/2+.7+i*1.5,.9,1,a)).join('');
+   case'kit':return rect(x+.3,y+.4,1.9,h-.8,a);
+   case'kitE':return rect(x+w-2.2,y+.4,1.9,h-.8,a);
+   case'bath':return rect(x+(x<20?.5:w-1.9),y+.15,1.4,1.8,a+' rx="8"')+rect(x+(x<20?.5:w-1.9),y+h-1.4,1.4,1.2,a);
+   case'bathE':return rect(x+w-1.9,y+.5,1.4,1.9,a+' rx="8"')+rect(x+w-3.8,y+h-1.5,1.4,1.3,a);
+   case'kitN':return rect(x+.3,y+.3,w-.6,1.6,a);
+   case'bathV':return rect(x+w-1.9,y+.6,1.4,1.9,a+' rx="8"')+rect(x+w-1.9,y+h-2,1.4,1.3,a);
+  } return '';
+}
+function dim(a,b,c,d,t,off=0){
+  const v=a==c,k='stroke="#5b6875"',tk=(x,y)=>line(x-.3,y+.3,x+.3,y-.3,k);
+  return line(a,b,c,d,k)+tk(a,b)+tk(c,d)+text((a+c)/2+(v?off:0),(b+d)/2+(v?0:off),t,12,{r:v?-90:0,halo:'#fff'});
+}
+function draw(){
+  const up=st.floor=='u';let s='';
+  // Road and land
+  s+=`<polygon points="${LAND.map(q=>q.map(p).join()).join(' ')}" fill="#eef4e8" stroke="#b3402f" stroke-width="2" stroke-dasharray="9 4"/>`;
+  s+=rect(.1,.1,52.8,ROAD-.1,'fill="#d3d8dd"')+line(0,ROAD,52.9,ROAD,'stroke="#5b6875"')+text(26.5,2.5,'MAIN ROAD, 5 ft (inside the 53 ft side of your land)',13,{b:1});
+  PLOTS.forEach((P,i)=>s+=`<polygon points="${P.map(q=>q.map(p).join()).join(' ')}" fill="${['#b9d6ea','#bfdcb9','#f0d3a6'][i]}"/>`);
+  s+=`<polygon points="${ROADPOLY.map(q=>q.map(p).join()).join(' ')}" fill="#dfe3e7"/>`;
+  // Cow walkway and shed
+  s+=rect(1,50,22,3,'fill="#d3e3ee"')+rect(1,53,10,3.75,'fill="#d3e3ee"')+text(12,51.5,"3 ft path (Home 1)",11);
+  s+=rect(COW.x,COW.y,10,10,'fill="#36424e"')+rect(11,65.5,.5,1.25,'fill="#36424e"')+rect(COW.x+.5,COW.y+.5,9.5,9,'fill="#dcebf5"');
+  s+=text(6,61.1,'Open space',13,{b:1})+text(6,62.5,"9'-6\" × 9' inside",11);
+  s+=line(4.5,57,7.5,57,'stroke="#dcebf5" stroke-width="8"');
+  // Homes
+  const WC='fill="#36424e"';
+  for(const H of HOMES){
+    s+=`<polygon points="${H.outline.map(q=>q.map(p).join()).join(' ')}" ${WC}/>`;
+    for(const q of H.rooms){
+      const n=q[0],k=q[5],{x,y,w,h,east}=clear(H,q);
+      s+=east?`<polygon points="${[[x,y],[east[0],y],[east[1],y+h],[x,y+h]].map(q=>q.map(p).join()).join(' ')}" fill="${H.color}"/>`:rect(x,y,w,h,`fill="${H.color}"`);
+      if(st.furn)s+=furn(k,x,y,w,h);
+      if(k=='none')continue;
+      const z=w<5?9.5:w<9?10.5:12, two=n.includes(' (')&&w<14?n.split(' ('):[n];
+      const L=[...two.map((t,i)=>i?'('+t:t),`${ft(w)} × ${ft(h)}`,`${Math.round(w*h*10)/10} sft`];
+      const small=k=='kitE'&&h<9.5&&h>6;
+      const cy=y+(small?h/2+1.5:({kitN:h/2+1,kit:2.3,dine:h/2-4.2,dineS:3.1,bedN:4.4,sofa3:2.8,bedS:5.6,bath:h<4.3?h/2+.1:h/2-.9,bedW:3.4,bedL:6.3,bed:y<10?h*.8:h<12?2.2:h<13?3.4:3.8}[k]||h/2));
+      const cx=x+w/2+({kitN:1,bathE:-.7,kit:1.1,sofaW:1,sofa3:-1.2,kitS:.9,bedN:-2.7,bedW:0,bedL:2.2,sofa:w>14?2.5:0,kitE:-.6,bath:x<20?.7:-.7,bed:x==28.5&&y>30?-1.9:0}[k]||0);
+      L.forEach((t,i)=>s+=text(cx,cy+(i-(L.length-1)/2)*(z/S+.12),t,i==0?z:z-1,{b:i==0,halo:H.color}));
+    }
+  }
+  OPEN.forEach(([w,a,b,l])=>s+=line(...(w=='V'?[a,b,a,b+l]:[b,a,b+l,a]),`stroke="${Math.max(a,b)>52?'#f8ead6':b>=28&&a>28?'#e3f0e1':'#dcebf5'}" stroke-width="8"`));
+  WINDOWS.forEach(q=>s+=win(q));DOORS.forEach(q=>s+=door(q));
+  s+=up?win(['H',6,17.5,4])+win(['H',6,35.5,3]):'';
+  // Home 1 stair
+  {const T=STAIR1,ye=T.y0+T.treads*T.tread,x2=T.x+T.w-T.flight,k='fill="#f3d3c4" stroke="#b3402f" stroke-width="1.2"';
+   s+=rect(T.x,ye,T.w,T.y+T.h-ye,k)+rect(T.x,T.y0,T.flight,ye-T.y0,k)+rect(x2,T.y0,T.flight,ye-T.y0,k);
+   for(let i=1;i<T.treads;i++){const y=T.y0+i*T.tread;s+=line(T.x,y,T.x+T.flight,y,'stroke="#b3402f" stroke-width=".8"')+line(x2,y,T.x+T.w,y,'stroke="#b3402f" stroke-width=".8"')}
+   s+=`<path d="M${p(21)} ${p(T.y0+.3)}V${p(17.7)}H${p(17.75)}V${p(T.y0+.4)}" fill="none" stroke="#1d2733" stroke-width="1.4" marker-end="url(#ar)"/>`;
+   s+=text(19.4,12.1,'Home 1 stair',11,{b:1,halo:'#f3d3c4'})+text(19.4,13.2,`${ft(T.w)} × ${ft(T.h)}`,10,{halo:'#f3d3c4'});}
+  // Common stair and entry
+  {const B=STAIR,T=STAIR2,ye=T.y0+T.treads*T.tread,x2=T.x+T.w-T.flight,k='stroke="#7a4fa3" stroke-width="1.2"';
+   s+=rect(B.x,B.y,B.w,B.h,WC)+rect(T.x,T.y,T.w,T.y0-T.y,'fill="#efe6f6" '+k)+rect(T.x,T.y0,T.flight,ye-T.y0,'fill="#e6d8f1" '+k)+rect(x2,T.y0,T.flight,ye-T.y0,'fill="#e6d8f1" '+k)+rect(T.x+T.flight,T.y0,x2-T.x-T.flight,ye-T.y0,'fill="#efe6f6"');
+   for(let i=1;i<T.treads;i++){const y=T.y0+i*T.tread;s+=line(T.x,y,T.x+T.flight,y,'stroke="#7a4fa3" stroke-width=".8"')+line(x2,y,T.x+T.w,y,'stroke="#7a4fa3" stroke-width=".8"')}
+   s+=`<path d="M${p(33.25)} ${p(ye-.3)}V${p(40.6)}H${p(30)}V${p(ye-.4)}" fill="none" stroke="#1d2733" stroke-width="1.4" marker-end="url(#ar)"/>`;
+   s+=rect(T.x,ye,T.w,T.y+T.h-ye,'fill="#fff3c4"')+text(31.9,49.9,'COMMON',10.5,{b:1})+text(31.9,50.8,'ENTRY',10.5,{b:1});
+   s+=text(31.6,44.6,'Common stair',11,{b:1,halo:'#efe6f6'})+text(31.6,45.6,'Home 2 and 3',10,{halo:'#efe6f6'})+text(31.6,46.6,`${ft(T.w)} × ${ft(T.h)}`,10,{halo:'#efe6f6'});
+   if(up)s+=win(['V',28,49.8,2.4]);else s+=line(28.25,49.4,28.25,52.4,'stroke="#fff" stroke-width="8"');
+   s+=text(25.5,12,'5 ft road',12.5,{b:1,r:-90})+text(25.5,26.5,'Internal road, 5 ft',12,{b:1,r:-90})+text(25.5,43,'Road to common entry',11,{r:-90});}
+  ENTRY[st.floor].forEach(q=>{s+=door(q);
+    s+=`<path d="${q[0]=='H'&&q[1]>9?`M${p(q[2]+q[3]/2)} ${p(52.75)}l-6 -9h12z`:q[0]=='H'?`M${p(q[2]+q[3]/2)} ${p(5.75)}l-6 -9h12z`:q[1]==23?`M${p(23.3)} ${p(q[2]+q[3]/2)}l10 -6v12z`:`M${p(q[1]-.35)} ${p(q[2]+q[3]/2)}l-10 -6v12z`}" fill="#b3402f"/>`;
+  });
+  // Home names
+  const tag=(x,y,t)=>`<g>${rect(x-3.1,y-.75,6.2,1.5,'fill="#1f5f8b" rx="3"')}${text(x,y,t,12,{b:1,c:'#fff'})}</g>`;
+  s+=tag(5.2,14.6,'HOME 1')+tag(34,21.3,'HOME 2')+tag(34,61.9,'HOME 3');
+  if(st.dims){
+    const X=(y,a)=>a.slice(1).forEach((q,i)=>s+=dim(a[i][0],y,q[0],y,q[1])),Y=(x,a)=>a.slice(1).forEach((q,i)=>s+=dim(x,a[i][0],x,q[0],q[1]));
+    X(-.6,[[0],[1,"1'"],[23,"building 22'"],[28,"5'"],[52,"building 24'"],[53,"1'"]]);X(-4.6,[[0],[53,"North side: 53' = 23' + 5' + 25'"]]);
+    for(const [a,b,t,c] of [[0,23,"HOME 1 LAND: 23'",'#1f5f8b'],[23,28,"ROAD 5'",'#5b6875'],[28,53,"HOME 2 LAND: 25'",'#3d7a35']])s+=rect(a+.08,-3.5,b-a-.16,1.9,`fill="${c}" rx="3"`)+text((a+b)/2,-2.52,t,b-a<6?12:15,{b:1,c:'#fff'});
+    X(69.8,[[0],[1,"1'"],[11,"10'"],[51,"Home 3: 40'"],[52,"1'"]]);X(71.3,[[0],[23,"23'"],[28,"5'"],[52,"24'"]]);X(72.8,[[0],[52,"South side: 52' = 23' + 5' + 24'"]]);
+    Y(-1.4,[[0],[5,"road 5'"],[6,"1'"],[50,"Home 1: 44'"],[56.75,"6'-9\""],[66.75,"10'"],[68,"1'-3\""]]);Y(-3.2,[[0],[68,"West 68'"]]);
+    Y(54.4,[[0],[5,"road 5'"],[6,"1'"],[47,"Home 2: 41'"],[66,"Home 3: 19'"],[67,"1'"]]);Y(56.2,[[0],[67,"East 67'"]]);
+  }
+  // Scale: feet from the north-west land corner, 1 ft ticks, numbers and grid lines every 5 ft, and a scale bar
+  if(st.scale){
+    const k='stroke="#8a2f6b"',t={c:'#8a2f6b',b:1};
+    for(let i=0;i<=53;i++){const m=i%5==0;s+=line(i,-6.2,i,m?-7:-6.6,k+' stroke-width="1"');if(m)s+=text(i,-7.6,i,11.5,t)+line(i,-6.2,i,69,k+' stroke-width=".8" stroke-opacity=".3"')}
+    for(let i=0;i<=68;i++){const m=i%5==0;s+=line(-5.2,i,m?-6:-5.6,i,k+' stroke-width="1"');if(m)s+=text(-6.7,i,i,11.5,t)+line(-5.2,i,53,i,k+' stroke-width=".8" stroke-opacity=".3"')}
+    s+=line(0,-6.2,53,-6.2,k+' stroke-width="1.4"')+line(-5.2,0,-5.2,68,k+' stroke-width="1.4"')+text(-6.7,-7.6,'feet',10.5,t);
+    for(let i=0;i<4;i++)s+=rect(i*5,75,5,.6,`fill="${i%2?'#fff':'#8a2f6b'}" ${k}`);
+    for(let i=0;i<=4;i++)s+=text(i*5,76.4,i*5+(i==4?' ft':''),11.5,t);
+    s+=text(36.5,75.4,'Scale bar. Grid lines are 5 ft apart, measured from the north-west land corner.',11,{c:'#8a2f6b'});
+  }
+  s+=`<g transform="translate(${p(56.6)} ${p(-3.6)})"><path d="M0 -24L8 12L0 5L-8 12Z" fill="#1d2733"/><text y="24" font-size="13" font-weight="600" text-anchor="middle">N</text></g>`;
+  document.getElementById('plan').innerHTML=`<svg viewBox="${st.scale?[-8,-8.6,66,86].map(p).join(' '):[-5,-5.8,63,79.8].map(p).join(' ')}" role="img" aria-label="${up?'Upper':'Ground'} floor plan of three homes"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1d2733"/></marker></defs>${s}</svg>`;
+  for(const [b,v] of [['b-g',!up],['b-u',up],['b-f',st.furn],['b-d',st.dims],['b-s',st.scale]])document.getElementById(b).setAttribute('aria-pressed',v);
+}
+function side(){
+  const A=poly(LAND),N=poly([[0,ROAD],[53-ROAD/67,ROAD],LAND[2],LAND[3]]);document.getElementById('land').textContent=`${Math.round(A).toLocaleString()} sft (${(A/720).toFixed(2)} katha), or ${Math.round(N).toLocaleString()} sft (${(N/720).toFixed(2)} katha) after the 5 ft north road`;
+  const n1=v=>(Math.round(v*10)/10).toLocaleString(),row=(a,b,c,t)=>`<tr${t?' class="t"':''}><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+  let h=HOMES.map(H=>`<section class="box"><h2>${H.name}: ${H.size}</h2>${H.bld?`<p class="sub" style="margin-bottom:6px">${H.bld}</p>`:''}<table>${H.rooms.map(q=>{const c=clear(H,q);return row(q[0],`${ft(c.w)} × ${ft(c.h)}`,n1(c.w*c.h)+' sft')}).join('')}${row('Clear inside','',n1(inside(H))+' sft',1)}${row('6 in walls','',n1(built(H)-inside(H))+' sft')}${row('Built area','',n1(built(H))+' sft',1)}${H.id>1?row('Half of common stair',`${ft(STAIR.w)} × ${ft(STAIR.h)} ÷ 2`,n1(STAIR.w*STAIR.h/2)+' sft')+row('Built area with stair','',n1(built(H)+STAIR.w*STAIR.h/2)+' sft',1):''}</table></section>`).join('');
+  const st1=STAIR1,st2=STAIR2,run=st1.treads*st1.tread;
+  h+=`<section class="box"><h2>Stairs (clear sizes)</h2><table>${row('','Home 1','Home 2 + 3',1)}${row('Type','2 flights','2 flights')}${row('Stair space',`${ft(st1.w)} × ${ft(st1.h)}`,`${ft(st2.w)} × ${ft(st2.h)}`)}${row('Area',n1(st1.w*st1.h)+' sft',n1(st2.w*st2.h)+' sft')}${row('Flight width',ft(st1.flight),ft(st2.flight))}${row('Flight length',ft(run)+' each',ft(st2.treads*st2.tread)+' each')}${row('Middle landing',ft(st1.y+st1.h-st1.y0-run),ft(st2.y0-st2.y))}${row('Top landing',ft(st1.y0-st1.y),ft(st2.y+st2.h-st2.y0-st2.treads*st2.tread)+' (entry)')}${row('Risers','18 × 6.7 in','18 × 6.7 in')}${row('Treads','16 × 10 in','16 × 10 in')}${row('Floor height',"10'","10'")}</table></section>`;
+  const stair=STAIR.w*STAIR.h,B=HOMES.map(built),plot=PLOTS.map(poly),inRoad=poly(ROADPOLY);
+  const gap=[plot[0]-B[0]-COWPATH-100,plot[1]-B[1],plot[2]-B[2]],share=[plot[0]-COWPATH-100,plot[1]+stair/2,plot[2]+stair/2],z=v=>v?n1(v):'–';
+  const r4=(a,v,t)=>`<tr${t?' class="t"':''}><td>${a}</td>${v.map(q=>`<td>${q}</td>`).join('')}</tr>`;
+  h=`<section class="box"><h2>Land share of each home (sft)</h2><table>${r4('',['Home 1','Home 2','Home 3'],1)}${r4('Building',B.map(z))}${r4('Open gaps',gap.map(z))}${r4('Common stair, half each',['–',z(stair/2),z(stair/2)])}${r4('Total',share.map(z),1)}${r4('In katha',share.map(v=>(v/720).toFixed(2)))}</table>
+   <table style="margin-top:10px">${row('Three homes','',n1(share.reduce((a,b)=>a+b))+' sft')}${row('North road, 5 ft','',n1(A-N)+' sft')}${row('Internal road','',n1(inRoad)+' sft')}${row('Back path','',n1(COWPATH)+' sft')}${row('Open space','','100 sft')}${row('Whole land','',n1(share.reduce((a,b)=>a+b)+A-N+inRoad+COWPATH+100)+' sft',1)}</table></section>`+h;
+  h+=`<section class="box"><h2>Stair and paths</h2><ul>
+   <li>The 5 ft main road is taken from the north side only. After it, 1 ft is left open on every side.</li>
+   <li>Home 1 has its own stair with a door on the main road: two flights about 3 ft wide, 18 risers of about 6.7 in (9 in each flight).</li>
+   <li>Home 2 and Home 3 share one stair. It stands inside their own space, not in the road: the same type as the Home 1 stair, two flights 3 ft wide with a 3 ft middle landing, 18 risers of about 6.7 in, for a 10 ft floor height.</li>
+   <li>The common entry is just below the stair on the plan, at its south end, with a 3 ft gate from the internal road. It has two doors: Home 2 on the east and Home 3 on the south. The two doors are the same on both floors. Home 1 has no door there.</li>
+   <li>On the ground floor, Home 2 also has its own 3 ft front door from the 5 ft main road into Room 1 (living / guest). Upstairs there is a window in that place.</li>
+   <li>The internal road is open to the sky and 5 ft wide all the way, up to the back path.</li>
+   <li>Home 3 has two baths: Bath 1 opens from the dining space. Bath 2 is beside Room 2 and opens from the small passage next to the living room. Neither is attached to a bedroom.</li>
+   <li>A 3 ft path runs behind Home 1 to the open space.</li>
+   <li>Home 3 Room 1 and the open space share one wall, with no window or door in it.</li>
+   <li>There is no open yard, so the septic tank would go under the internal road.</li></ul></section>
+  <section class="box"><h2>Before building</h2><ul>
+   <li>Room sizes are clear inside, wall to wall, with 6 in walls. Extra plaster would reduce them slightly.</li>
+   <li>The east wall of Homes 2 and 3 follows the slanted land line, so the gap is 1 ft all the way. Rooms on that side are up to 2 in wider at the north end than at the south end. Their width is given as the average.</li>
+   <li>The north-west corner is assumed to be square. Measure one diagonal of the land to confirm.</li>
+   <li>An engineer must design columns, beams and foundations. Check the 1 ft side gaps with the local authority.</li></ul></section>`;
+  document.getElementById('side').innerHTML=h;
+  // Working, step by step. Every line is computed on its own from the lengths, then added up.
+  const f2=v=>String(+v.toFixed(2)),W=y=>EAST(y)-28,head=t=>`<tr class="h"><td colspan="3">${t}</td></tr>`,avg=(a,b)=>(a+b)/2;
+  const nr=LANDEAST(ROAD),s1=avg(SOUTH(1),SOUTH(11))-66.75,wl=avg(68,SOUTH(1))-6,s3=avg(SOUTH(11),67)-66,w3=EAST(66)+1-11;
+  const L=[
+   ['h','1. Whole land'],
+   ['Land with 4 sides','(53 × 67 + 52 × 68) ÷ 2',(53*67+52*68)/2],
+   ['h','2. Roads'],
+   ['North road',`average width (53 + ${f2(nr)}) ÷ 2 × 5`,avg(53,nr)*5],
+   ['Internal road',`5 × 48`,5*48],
+   ['h','3. Home 1'],
+   ['Building','22 × 44',22*44,1],
+   ['Gap, north','23 × 1',23,1],
+   ['Gap, west',`1 × ${f2(wl)}`,wl,1],
+   ['Gap, south of open space',`10 × ${f2(s1)} average`,10*s1,1],
+   ['t','Home 1 total',1],
+   ['h','4. Home 2'],
+   ['Building',`average width (${f2(W(6))} + ${f2(W(47))}) ÷ 2 × 41`,avg(W(6),W(47))*41,2],
+   ['Building, south end of passage','4.5 × 6',27,2],
+   ['Less: common stair part','− (7 × 8)',-56,2],
+   ['Gap, north',`${f2(LANDEAST(5.5)-28)} × 1`,LANDEAST(5.5)-28,2],
+   ['Gap, east','1 × 41',41,2],
+   ['Half of common stair',`(${STAIR.w} × ${f2(STAIR.h)}) ÷ 2`,stair/2,2],
+   ['t','Home 2 total',2],
+   ['h','5. Home 3'],
+   ['Building, east part',`average width (${f2(W(47))} + ${f2(W(66))}) ÷ 2 × 19 − (11.5 × 6)`,avg(W(47),W(66))*19-11.5*6,3],
+   ['Building, west part','17 × 13',17*13,3],
+   ['Gap, east','1 × 19',19,3],
+   ['Gap, south',`${f2(w3)} × ${f2(s3)} average`,w3*s3,3],
+   ['Half of common stair',`(${STAIR.w} × ${f2(STAIR.h)}) ÷ 2`,stair/2,3],
+   ['t','Home 3 total',3],
+   ['h','6. Back path and open space (not counted in any home)'],
+   ['Back path','(22 × 3) + (10 × 3.75)',COWPATH,4],
+   ['Open space','10 × 10',100,4],
+   ['t','Total',4]];
+  const tot=[0,0,0,0,0];
+  const body=L.map(q=>{if(q[0]=='h')return head(q[1]);if(q[0]=='t')return row(q[1],`${n1(tot[q[2]])} ÷ 720 = ${(tot[q[2]]/720).toFixed(2)} katha`,n1(tot[q[2]])+' sft',1);if(q[3])tot[q[3]]+=q[2];return row(q[0],q[1],n1(q[2])+' sft')}).join('');
+  const roads=avg(53,nr)*5+inRoad,all=tot[1]+tot[2]+tot[3]+tot[4]+roads;
+  document.getElementById('calc').innerHTML=`<h2>Calculation, step by step (all lengths in feet)</h2><table>${body}${head('7. Check')}${row('Homes + path and open space + roads',`${n1(tot[1])} + ${n1(tot[2])} + ${n1(tot[3])} + ${n1(tot[4])} + ${n1(avg(53,nr)*5)} + ${n1(inRoad)}`,n1(all)+' sft',1)}${row('Same as whole land?',n1(all)==n1(A)?'Yes':'No, difference '+n1(all-A),n1(A)+' sft')}</table>
+   <p class="sub" style="margin-top:8px">The east and south sides of the land are slanted, so those widths are averages. 3.75 ft = 3'-9", 14.17 ft = 14'-2". 1 katha = 720 sft. Each line is rounded, so adding the lines by hand can differ by 0.1 sft.</p>`;
+  // Position of every room: inside faces, measured from the north-west corner of the land
+  const P=(n,a,b,c,d)=>`<tr><td>${n}</td><td>${ft(a)} to ${ft(b)}</td><td>${ft(c)} to ${ft(d)}</td></tr>`,Hd=t=>`<tr class="h"><td colspan="3">${t}</td></tr>`;
+  document.getElementById('pos').innerHTML=`<h2>Position of each room</h2><p class="sub" style="margin-bottom:8px">Measured from the north-west corner of the land (0 on both scales) to the inside faces of the walls. Example: "28'-6" to 39'-3" from west" means the room starts 28'-6" from the west side.</p><table><tr class="t"><td>Room</td><td>From west</td><td>From north</td></tr>${
+   HOMES.map(H=>Hd(H.name)+H.rooms.map(q=>{const c=clear(H,q);return P(q[0],c.x,c.x+c.w,c.y,c.y+c.h)}).join('')).join('')}${Hd('Common stair and outside')}${
+   P('Common stair, Home 2 and 3',STAIR2.x,STAIR2.x+STAIR2.w,STAIR2.y,STAIR2.y0+STAIR2.treads*STAIR2.tread)}${
+   P('Common entry',STAIR2.x,STAIR2.x+STAIR2.w,STAIR2.y0+STAIR2.treads*STAIR2.tread,STAIR2.y+STAIR2.h)}${
+   P('Open space',COW.x+.5,COW.x+10,COW.y+.5,COW.y+9.5)}${P('3 ft path (Home 1)',1,23,50,53)}${P('Main road',0,53,0,ROAD)}${P('Internal road',23,28,ROAD,ROAD_END)}</table>
+   <p class="sub" style="margin-top:8px">The east wall is slanted, so for rooms on that side the east position is the average.</p>`;
+  window.CALC={tot,share,all,A};
+}
+const on=(i,f)=>document.getElementById(i).onclick=()=>{f();draw()};
+on('b-g',()=>st.floor='g');on('b-u',()=>st.floor='u');on('b-f',()=>st.furn=!st.furn);on('b-d',()=>st.dims=!st.dims);on('b-s',()=>st.scale=!st.scale);
+document.getElementById('b-p').onclick=()=>print();
+if(location.hash=='#upper')st.floor='u';
+side();draw();
+</script></body></html>
