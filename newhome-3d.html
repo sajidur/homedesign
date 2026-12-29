@@ -35,19 +35,17 @@ const LAND=[[0,0],[53,0],[52,67],[0,68]];
 const EAST=y=>52-y/67;
 const HOMES=[
  {id:1,name:'Home 1',x:1,y:5,size:"23' wide land",bld:"Building 45' long, 22' wide, + 1' gap on the west",color:'#dcebf5',outline:[[1,5],[23,5],[23,50],[1,50]],rooms:[
-  ['Room 1 (living / guest)',0,0,13.25,11,'sofa'],
-  ['Room 2',13.25,0,8.75,15.25,'bed'],
-  ['Dining hall',0,11,13.25,13,'dineH'],
-  ['Dining, east side',13.25,15.25,1.75,8.75,'none'],
-  ['Own stair',15,15.25,7,12.5,'none'],
-  ['Kitchen',13.25,27.75,8.75,7.25,'kitE'],
-  ['Passage by stair door',7,24,8,3.75,'none'],
-  ['Wash and passage',7,27.75,6.25,5.5,'wash'],
-  ['Passage by Room 4',10.25,33.25,3,1.75,'none'],
-  ['Common bath',0,24,7,4.75,'bath'],
-  ['Attached bath',0,28.75,7,4.5,'bath'],
-  ['Room 3',0,33.25,10.25,11.75,'bedL'],
-  ['Room 4',10.25,35,11.75,10,'bedN']]},
+  ['Room 1 (living / guest)',0,0,13.25,10.25,'sofa'],
+  ['Room 2',13.25,0,8.75,13.25,'bed'],
+  ['Dining hall',0,10.25,13.25,15.5,'dineH'],
+  ['Dining, east side',13.25,13.25,1.75,12.5,'none'],
+  ['Own stair',15,13.25,7,12.5,'none'],
+  ['Kitchen',13.25,25.75,8.75,6,'kitE'],
+  ['Wash and passage',7,25.75,6.25,9.25,'wash'],
+  ['Common bath',0,25.75,7,4.5,'bath'],
+  ['Attached bath',0,30.25,7,4.75,'bath'],
+  ['Room 3',0,35,13.25,10,'bedL'],
+  ['Room 4',13.25,31.75,8.75,13.25,'bed']]},
  {id:2,name:'Home 2',x:28,y:5,size:"25' wide land",bld:"Building 41'-6\" long, 23'-11\" wide at the front and 23'-4\" at the back, 3' open space on the south, + 1' gap on the east",color:'#e3f0e1',outline:[[28,5],[EAST(5),5],[EAST(46.5),46.5],[28,46.5]],rooms:[
   ['Room 1',0,0,11.5,11+1/12,'bedNW'],['Room 2 (living / guest)',11.5,0,11.5,14,'sofaE'],
   ['Kitchen',0,11+1/12,7,8.5,'kit'],['Passage',7,11+1/12,4.5,8.5,'hall'],['Dining hall',0,19.5+1/12,11.5,15-1/12,'dineH'],['Room 3',11.5,14,11.5,9.5,'bedN'],['Common bath',11.5,23.5,11.5,4,'bath'],
@@ -87,22 +85,22 @@ const PLOTS=[
  [[28,49.5],[LANDEAST(49.5),49.5],[52,67],[0,68],[0,COW.y],[9.5,COW.y],[9.5,ROAD_END],[28,ROAD_END]]];
 const COWPATH=22*3+8.5*3.75, OPENAREA=COW.w*COW.h;
 // Home 1 stair: two flights inside its stair room, by the middle door on the internal road. Middle landing at the north end.
-const STAIR1={x:16.25,y:20.5,w:6.25,h:12,flight:3,y0:23.5,treads:8,tread:.75};
+const STAIR1={x:16.25,y:18.5,w:6.25,h:12,flight:3,y0:21.5,treads:8,tread:.75};
 // [wall, fixed coordinate, start, width, swing (+1 east/south), hinge at end?] in land feet
 const DOORS=[
- ['V',14.25,16.4,2.5,1,0],['H',16,11.55,2.4,-1,0],['V',8,29.65,2.5,-1,0],['V',14.25,33.4,2.6,1,0],
- ['H',38.25,8.3,2.6,1,0],['H',40,11.55,2.4,1,0],['H',38.25,3.6,2.5,-1,0],
+ ['V',14.25,15.5,2.5,1,0],['H',15.25,11.4,2.4,-1,0],['V',8,31.2,2.5,-1,0],['V',14.25,31.1,2.5,1,0],
+ ['V',14.25,37.05,2.6,1,0],['H',40,11.2,2.6,1,0],['H',40,3.6,2.5,-1,0],
  ['H',16+1/12,36.4,2.6,-1,1],['V',39.5,16.34,2.4,1,1],['V',39.5,25,2.7,1,1],['V',39.5,28.9,2.5,1,0],
  ['V',35,21.5,2.6,-1,1],['V',39.5,36.8,2.4,1,0],['H',36.5,42.5,2.5,-1,0],
  ['V',19.5,55.1,2.5,-1,1],['H',58,20.4,2.8,1,1],['V',39.75,57.5,2.7,1,0],['V',28,60.4,2.4,-1,0],['V',43.5,62.9,2.4,1,0]];
 // Openings without a door: [wall, fixed coordinate, start, width]
-const OPEN=[['V',16,20.5,12],['H',39.5,28.5,10.75],['V',14.25,20.55,8.2],['H',29,8.3,7.4],['H',32.75,8.3,5.65],['H',38.25,11.55,2.4],['V',28.25,53.5,6.2],['H',55.25,28.5,3],['H',58,24.05,3.9],['V',39.75,62.9,2.5],['H',24.5+1/12,35.3,3.9]];
+const OPEN=[['V',16,18.5,12],['H',39.5,28.5,10.75],['V',14.25,18.85,11.6],['H',30.75,8.3,5.65],['V',28.25,53.5,6.2],['H',55.25,28.5,3],['H',58,24.05,3.9],['V',39.75,62.55,2.5],['H',24.5+1/12,35.3,3.9]];
 const ENTRY={
- g:[['H',5,10.3,3,1,1],['V',23,29.6,2.8,-1,1],['H',5,40.6,3,1,0],['V',28,43.1,2.8,1,1],['V',28,50.05,2.9,1,0]],
+ g:[['H',5,10.3,3,1,1],['V',23,27.6,2.8,-1,1],['H',5,40.6,3,1,0],['V',28,43.1,2.8,1,1],['V',28,50.05,2.9,1,0]],
  u:[]};
 const WINDOWS=[
- ['H',5,3,5],['H',5,16.5,4],['V',1,9,4],['V',23,10.5,4],['V',1,20,5],['V',23,24,3.5],['V',23,34,4],['V',1,30.8,1.5],['V',1,35.4,1.5],
- ['V',1,42,4],['H',50,3.5,5],['H',50,14,5],['V',23,42.5,4],
+ ['H',5,3,5],['H',5,16.5,4],['V',1,9,4],['V',23,10.5,4],['V',1,21,5],['V',23,22,3.5],['V',23,31.2,3],['V',1,31.6,1.5],['V',1,37,1.5],
+ ['V',1,43,4],['H',50,4,5],['H',50,16,5],['V',23,42.5,4],
  ['H',5,31.4,5],['H',5,45,5],['V',28,9,4],['V',51,10,4],['V',51,21,4],['V',51,29.5,1.5],['V',51,33.8,1.5],['V',51,40.5,4],['V',28,18.3,4],['V',28,26.5,4.5],['V',28,33.5,4.5],['H',46.5,43,4],['H',46.5,32.8,3],['H',49.5,45,4],['H',49.5,33,3],['H',53,23,4],
  ['H',53,11.5,5],['H',66,13,6],['H',66,25,1.6],['H',66,32,6],['V',51,54,4],['V',51,62.7,1.6]];
 
@@ -163,10 +161,10 @@ UP3.rooms.forEach(q=>addRoom(HOMES[2],[q[0],q[1]-HOMES[2].x,q[2]-HOMES[2].y,q[3]
 // ew: the stair runs east-west, so its x and y below are swapped.
 // Stair flights: [x0,x1] up flight first, then the return flight. dir = direction of the first flight along y.
 const ST=[
- {a:[19.5,22.5],b:[16.25,19.25],y0:STAIR1.y0,y1:STAIR1.y0+6,dir:-1,land:[20.5,STAIR1.y0],x:[16.25,22.5]},
+ {a:[19.5,22.5],b:[16.25,19.25],y0:STAIR1.y0,y1:STAIR1.y0+6,dir:-1,land:[18.5,STAIR1.y0],x:[16.25,22.5]},
  {ew:1,a:[43,46],b:[39.75,42.75],y0:STAIR2.x0,y1:STAIR2.x0+5.25,n:7,dir:1,land:[36.5,39.25],x:[39.75,46]},
  {ew:1,a:[50,52.375],b:[52.625,55],y0:STAIR3.x0,y1:STAIR3.x0+5.25,n:7,dir:1,land:[36.75,39.5],x:[50,55],wall:1}];
-const HOLES=[[16.25,20.5,22.5,ST[0].y1],[STAIR2.x0,39.75,39.25,46],[STAIR3.x0,50,39.5,55]];
+const HOLES=[[16.25,18.5,22.5,ST[0].y1],[STAIR2.x0,39.75,39.25,46],[STAIR3.x0,50,39.5,55]];
 const inR=(r,x,y)=>x>r[0]&&x<r[2]&&y>r[1]&&y<r[3];
 
 const V=[],G=[],SOL=[]; // opaque vertices, glass vertices, solids for collision [x0,y0,x1,y1,z0,z1]
@@ -188,7 +186,7 @@ const solid=(...b)=>SOL.push(b);
 const oRect=([w,a,f,l],g=0)=>w=='V'?[a-.56,f-g,a+.56,f+l+g]:[f-g,a-.56,f+l+g,a+.56];
 const in3=([w,a,f,l])=>{const m=MID[w][a]||a,c=f+l/2;return homeAt(...(w=='V'?[m,c]:[c,m]))==3};
 function openings(L){
-  let d=[...DOORS,...(L?ENTRY.u:ENTRY.g)],win=[...WINDOWS,...(L?[['H',5,10.3,3],['V',23,29.9,2.4],['H',5,40.6,3],['V',28,43.3,2.4],['V',28,50.3,2.4]]:[])],op=OPEN;
+  let d=[...DOORS,...(L?ENTRY.u:ENTRY.g)],win=[...WINDOWS,...(L?[['H',5,10.3,3],['V',23,27.9,2.4],['H',5,40.6,3],['V',28,43.3,2.4],['V',28,50.3,2.4]]:[])],op=OPEN;
   if(L){const own=(a,b)=>[...a.filter(q=>!in3(q)),...b];d=own(d,UP3.doors);win=own(win,UP3.win);op=own(op,UP3.open)}
   return {d,win,op,all:[...d.map(q=>({t:'d',r:oRect(q)})),...op.map(q=>({t:'o',r:oRect(q,.06)})),...win.map(q=>({t:q[3]<=2?'v':'w',r:oRect(q)}))]};
 }
