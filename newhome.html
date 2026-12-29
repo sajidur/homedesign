@@ -104,13 +104,13 @@ const COWPATH=22*3+8.5*3.75, OPENAREA=COW.w*COW.h;
 const STAIR1={x:16.25,y:20.5,w:6.25,h:12,flight:3,y0:23.5,treads:8,tread:.75};
 // [wall, fixed coordinate, start, width, swing (+1 east/south), hinge at end?] in land feet
 const DOORS=[
- ['V',14.25,16.4,2.5,1,0],['V',16,29.6,2.7,-1,1],['H',16,11.55,2.4,-1,0],['V',8,29.65,2.5,-1,0],['V',14.25,33.4,2.6,1,0],
+ ['V',14.25,16.4,2.5,1,0],['H',16,11.55,2.4,-1,0],['V',8,29.65,2.5,-1,0],['V',14.25,33.4,2.6,1,0],
  ['H',38.25,8.3,2.6,1,0],['H',40,11.55,2.4,1,0],['H',38.25,3.6,2.5,-1,0],
  ['H',16+1/12,36.4,2.6,-1,1],['V',39.5,16.34,2.4,1,1],['V',39.5,25,2.7,1,1],['V',39.5,28.9,2.5,1,0],
- ['V',35,21.5,2.6,-1,1],['H',39.5,28.6,2.5,1,0],['V',39.5,36.8,2.4,1,0],['H',36.5,42.5,2.5,-1,0],
+ ['V',35,21.5,2.6,-1,1],['V',39.5,36.8,2.4,1,0],['H',36.5,42.5,2.5,-1,0],
  ['V',19.5,55.1,2.5,-1,1],['H',58,20.4,2.8,1,1],['V',39.75,57.5,2.7,1,0],['V',28,60.4,2.4,-1,0],['V',43.5,62.9,2.4,1,0]];
 // Openings without a door: [wall, fixed coordinate, start, width]
-const OPEN=[['V',14.25,20.55,8.2],['H',29,8.3,7.4],['H',32.75,8.3,5.65],['H',38.25,11.55,2.4],['V',28.25,53.5,6.2],['H',55.25,28.5,3],['H',58,24.05,3.9],['V',39.75,62.9,2.5],['H',24.5+1/12,35.3,3.9]];
+const OPEN=[['V',16,20.5,12],['H',39.5,28.5,10.75],['V',14.25,20.55,8.2],['H',29,8.3,7.4],['H',32.75,8.3,5.65],['H',38.25,11.55,2.4],['V',28.25,53.5,6.2],['H',55.25,28.5,3],['H',58,24.05,3.9],['V',39.75,62.9,2.5],['H',24.5+1/12,35.3,3.9]];
 const ENTRY={
  g:[['H',5,10.3,3,1,1],['V',23,29.6,2.8,-1,1],['H',5,40.6,3,1,0],['V',28,43.1,2.8,1,1],['V',28,50.05,2.9,1,0]],
  u:[]};
@@ -214,12 +214,14 @@ function draw(){
    s+=rect(T.x,T.y,T.w,T.y0-T.y,k)+rect(T.x,T.y0,T.flight,ye-T.y0,k)+rect(x2,T.y0,T.flight,ye-T.y0,k);
    for(let i=1;i<T.treads;i++){const y=T.y0+i*T.tread;s+=line(T.x,y,T.x+T.flight,y,'stroke="#b3402f" stroke-width=".8"')+line(x2,y,T.x+T.w,y,'stroke="#b3402f" stroke-width=".8"')}
    s+=`<path d="M${p(21)} ${p(ye-.3)}V${p(21.9)}H${p(17.75)}V${p(ye-.4)}" fill="none" stroke="#1d2733" stroke-width="1.4" marker-end="url(#ar)"/>`;
+   s+=line(16.12,T.y,16.12,ye,'stroke="#1d2733" stroke-width="2.2"');
    s+=text(19.4,26,'Home 1 stair',11,{b:1,halo:'#f3d3c4'})+text(19.4,27.1,`${ft(T.w)} × ${ft(T.h)}`,10,{halo:'#f3d3c4'})+text(18.6,31,'Home 1 entry',9.5,{b:1})+text(11.1,33.7,'Wash',9.5)+text(11.8,30.9,'Passage',9.5);}
   // Home 2 stair
   {const T=STAIR2,xe=T.x0+T.treads*T.tread,y2=T.y+T.h-T.flight,c='stroke="#3d7a35"',k='fill="#c6e2be" stroke-width="1.2" '+c;
    s+=rect(xe,T.y,T.x+T.w-xe,T.h,k)+rect(T.x0,T.y,xe-T.x0,T.flight,k)+rect(T.x0,y2,xe-T.x0,T.flight,k);
    for(let i=1;i<T.treads;i++){const x=T.x0+i*T.tread;s+=line(x,T.y,x,T.y+T.flight,c+' stroke-width=".8"')+line(x,y2,x,T.y+T.h,c+' stroke-width=".8"')}
    s+=`<path d="M${p(T.x0+.3)} ${p(45.1)}H${p(38)}V${p(40.6)}H${p(T.x0+.4)}" fill="none" stroke="#1d2733" stroke-width="1.4" marker-end="url(#ar)"/>`;
+   s+=line(T.x0,39.62,T.x+T.w,39.62,'stroke="#1d2733" stroke-width="2.2"');
    s+=text(33.9,42.4,'Home 2 stair',11,{b:1,halo:'#c6e2be'})+text(33.9,43.5,`${ft(T.w)} × ${ft(T.h)}`,10,{halo:'#c6e2be'})+text(29.95,42.3,'Home 2',9.5,{b:1})+text(29.95,43.1,'entry',9.5,{b:1});}
   // Home 3 stair
   {const T=STAIR3,xe=T.x0+T.treads*T.tread,y2=T.y+T.h-T.flight,c='stroke="#a8651a"',k='fill="#f3d09a" stroke-width="1.2" '+c;
@@ -259,7 +261,7 @@ function draw(){
 function side(){
   const A=poly(LAND),N=poly([[0,ROAD],[53-ROAD/67,ROAD],LAND[2],LAND[3]]);document.getElementById('land').textContent=`${Math.round(A).toLocaleString()} sft (${(A/720).toFixed(2)} katha), or ${Math.round(N).toLocaleString()} sft (${(N/720).toFixed(2)} katha) after the 5 ft north road`;
   const n1=v=>(Math.round(v*10)/10).toLocaleString(),row=(a,b,c,t)=>`<tr${t?' class="t"':''}><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
-  let h=HOMES.map(H=>`<section class="box"><h2>${H.name}: ${H.size}</h2>${H.bld?`<p class="sub" style="margin-bottom:6px">${H.bld}</p>`:''}<table>${H.rooms.map(q=>{const c=clear(H,q);return row(q[0],`${ft(c.w)} × ${ft(c.h)}`,n1(c.w*c.h)+' sft')}).join('')}${row('Clear inside','',n1(inside(H))+' sft',1)}${row('6 in walls','',n1(built(H)-inside(H))+' sft')}${row('Built area','',n1(built(H))+' sft',1)}</table></section>`).join('');
+  let h=HOMES.map(H=>`<section class="box"><h2>${H.name}: ${H.size}</h2>${H.bld?`<p class="sub" style="margin-bottom:6px">${H.bld}</p>`:''}<table>${H.rooms.map(q=>{const c=clear(H,q);return row(q[0],`${ft(c.w)} × ${ft(c.h)}`,n1(c.w*c.h)+' sft')}).join('')}${row('Clear inside','',n1(inside(H))+' sft',1)}${row('6 in walls and wall openings','',n1(built(H)-inside(H))+' sft')}${row('Built area','',n1(built(H))+' sft',1)}</table></section>`).join('');
   const r4=(a,v,t)=>`<tr${t?' class="t"':''}><td>${a}</td>${v.map(q=>`<td>${q}</td>`).join('')}</tr>`,A3=[STAIR1,STAIR2,STAIR3],run=T=>T.treads*T.tread,three=f=>A3.map(f);
   const midL=T=>T.y0?T.y0-T.y:T.x+T.w-T.x0-run(T),len=T=>Math.max(T.w,T.h);
   h+=`<section class="box"><h2>Stairs (clear sizes)</h2><table>${r4('',['Home 1','Home 2','Home 3'],1)}${r4('Runs',['north–south','east–west','east–west'])}${r4('Length',three(T=>ft(len(T))))}${r4('Width',three(T=>ft(Math.min(T.w,T.h))))}${r4('Area, sft',three(T=>n1(T.w*T.h)))}${r4('Flight width',three(T=>ft(T.flight)))}${r4('Flight length',three(T=>ft(run(T))))}${r4('Middle landing',three(T=>ft(midL(T))))}${r4('Entry',three(T=>ft(len(T)-midL(T)-run(T))))}</table><p class="sub" style="margin-top:8px">For a 10 ft floor height. Home 1: 18 risers of 6.7 in and 16 treads. Home 2 and Home 3: 16 risers of 7.5 in and 14 treads. All treads are 9 in (10 in with a 1 in nosing).</p></section>`;
@@ -269,8 +271,8 @@ function side(){
    <table style="margin-top:10px">${row('Three homes','',n1(share.reduce((a,b)=>a+b))+' sft')}${row('North road, 5 ft','',n1(A-N)+' sft')}${row('Internal road','',n1(inRoad)+' sft')}${row('Back path','',n1(COWPATH)+' sft')}${row('Whole land','',n1(share.reduce((a,b)=>a+b)+A-N+inRoad+COWPATH)+' sft',1)}</table></section>`+h;
   h+=`<section class="box"><h2>Stair and paths</h2><ul>
    <li>The 5 ft main road is taken from the north side only. Home 1 and Home 2 start right at this road, with no gap. On the west, east and south sides, 1 ft is left open.</li>
-   <li>Home 1 has its own stair, running north to south, by the middle door on the internal road. A second door goes from the stair entry into the passage beside the dining hall. The stair has two flights about 3 ft wide, 18 risers of about 6.7 in (9 in each flight). On the ground floor, Home 1 also has a front door from the main road into Room 1 (living / guest).</li>
-   <li>A straight open space, 3 ft wide, separates Home 2 and Home 3. It is open to the sky and to the internal road, so it is easy to reach for cleaning. It belongs to Home 2 and is counted in Home 2. Home 2 has its own stair, running east to west along its south wall, with its door on the internal road and a second door into its dining hall.</li>
+   <li>Home 1 has its own stair, running north to south, by the middle door on the internal road. There is no wall or door between the stair and the dining side, on both floors. A hand rail (dark line) protects the open side of the stair. The stair has two flights about 3 ft wide, 18 risers of about 6.7 in (9 in each flight). On the ground floor, Home 1 also has a front door from the main road into Room 1 (living / guest).</li>
+   <li>A straight open space, 3 ft wide, separates Home 2 and Home 3. It is open to the sky and to the internal road, so it is easy to reach for cleaning. It belongs to Home 2 and is counted in Home 2. Home 2 has its own stair, running east to west along its south wall, with its door on the internal road. There is no wall or door between this stair and the dining hall, on both floors. A hand rail (dark line) protects the open side. In both homes a beam is needed above the opening, and the gate on the internal road is now the main lock of the home.</li>
    <li>Home 3 has its own stair, running east to west, with its gate at the end of the internal road. This is the main entrance of Home 3. Inside the gate, the entry, dining and living are one open space, with no wall or door between them. A beam is needed above the opening.</li>
    <li>No stair is shared. All three stairs are the same type. The Home 2 stair (10'-9&quot;) and the Home 3 stair (11') are shorter, so they have fewer and slightly higher steps. The Home 3 stair is also narrower, 5 ft in all, so each flight is about 2'-4&quot; wide.</li>
    <li>On the ground floor, Home 2 also has its own 3 ft front door from the 5 ft main road into Room 2 (living / guest), and a door from there to the passage and dining hall. Room 1 is a bedroom. The kitchen is beside Room 1. Upstairs there is a window in that place.</li>
