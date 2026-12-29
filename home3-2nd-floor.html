@@ -47,25 +47,25 @@ const LAND=[[0,0],[53,0],[52,67],[0,68]];
 // Rooms on that side are written with their east edge at x = 51 and then stretched to this line.
 const EAST=y=>52-y/67;
 const HOMES=[
- {id:1,name:'Home 1',x:1,y:6,size:"23' wide land",bld:"Building 44' long, 22' wide, + 1' gap on the west",color:'#dcebf5',outline:[[1,6],[23,6],[23,50],[1,50]],rooms:[
-  ['Room 1 (living / guest)',0,0,13.25,10,'sofa'],
-  ['Room 2',13.25,0,8.75,14.25,'bed'],
-  ['Dining hall',0,10,13.25,13,'dineH'],
-  ['Dining, east side',13.25,14.25,1.75,8.75,'none'],
-  ['Own stair',15,14.25,7,12.5,'none'],
-  ['Kitchen',13.25,26.75,8.75,7.25,'kitE'],
-  ['Passage by stair door',7,23,8,3.75,'none'],
-  ['Wash and passage',7,26.75,6.25,5.5,'wash'],
-  ['Passage by Room 4',10.25,32.25,3,1.75,'none'],
-  ['Common bath',0,23,7,4.75,'bath'],
-  ['Attached bath',0,27.75,7,4.5,'bath'],
-  ['Room 3',0,32.25,10.25,11.75,'bedL'],
-  ['Room 4',10.25,34,11.75,10,'bedN']]},
- {id:2,name:'Home 2',x:28,y:6,size:"25' wide land",bld:"Building 40'-6\" long, 23'-11\" wide at the front and 23'-4\" at the back, 3' open space on the south, + 1' gap on the east",color:'#e3f0e1',outline:[[28,6],[EAST(6),6],[EAST(46.5),46.5],[28,46.5]],rooms:[
-  ['Room 1',0,0,11.5,10+1/12,'bedNW'],['Room 2 (living / guest)',11.5,0,11.5,13,'sofaE'],
-  ['Kitchen',0,10+1/12,7,8.5,'kit'],['Passage',7,10+1/12,4.5,8.5,'hall'],['Dining hall',0,18.5+1/12,11.5,15-1/12,'dineH'],['Room 3',11.5,13,11.5,9.5,'bedN'],['Common bath',11.5,22.5,11.5,4,'bath'],
-  ['Attached bath',11.5,26.5,11.5,4,'bath'],['Own stair',0,33.5,11.5,7,'none'],
-  ['Room 4',11.5,30.5,11.5,10,'bedN']]},
+ {id:1,name:'Home 1',x:1,y:5,size:"23' wide land",bld:"Building 45' long, 22' wide, + 1' gap on the west",color:'#dcebf5',outline:[[1,5],[23,5],[23,50],[1,50]],rooms:[
+  ['Room 1 (living / guest)',0,0,13.25,11,'sofa'],
+  ['Room 2',13.25,0,8.75,15.25,'bed'],
+  ['Dining hall',0,11,13.25,13,'dineH'],
+  ['Dining, east side',13.25,15.25,1.75,8.75,'none'],
+  ['Own stair',15,15.25,7,12.5,'none'],
+  ['Kitchen',13.25,27.75,8.75,7.25,'kitE'],
+  ['Passage by stair door',7,24,8,3.75,'none'],
+  ['Wash and passage',7,27.75,6.25,5.5,'wash'],
+  ['Passage by Room 4',10.25,33.25,3,1.75,'none'],
+  ['Common bath',0,24,7,4.75,'bath'],
+  ['Attached bath',0,28.75,7,4.5,'bath'],
+  ['Room 3',0,33.25,10.25,11.75,'bedL'],
+  ['Room 4',10.25,35,11.75,10,'bedN']]},
+ {id:2,name:'Home 2',x:28,y:5,size:"25' wide land",bld:"Building 41'-6\" long, 23'-11\" wide at the front and 23'-4\" at the back, 3' open space on the south, + 1' gap on the east",color:'#e3f0e1',outline:[[28,5],[EAST(5),5],[EAST(46.5),46.5],[28,46.5]],rooms:[
+  ['Room 1',0,0,11.5,11+1/12,'bedNW'],['Room 2 (living / guest)',11.5,0,11.5,14,'sofaE'],
+  ['Kitchen',0,11+1/12,7,8.5,'kit'],['Passage',7,11+1/12,4.5,8.5,'hall'],['Dining hall',0,19.5+1/12,11.5,15-1/12,'dineH'],['Room 3',11.5,14,11.5,9.5,'bedN'],['Common bath',11.5,23.5,11.5,4,'bath'],
+  ['Attached bath',11.5,27.5,11.5,4,'bath'],['Own stair',0,34.5,11.5,7,'none'],
+  ['Room 4',11.5,31.5,11.5,10,'bedN']]},
  {id:3,name:'Home 3',x:9.5,y:49.5,size:'L-shape',color:'#f8ead6',outline:[[28,49.5],[EAST(49.5),49.5],[EAST(66),66],[9.5,66],[9.5,53],[28,53]],rooms:[
   ['Living',18.5,5.75,11.75,10.75,'liv'],['Dining',10,3.5,8.5,5,'dineS'],['Dining, south side',14.25,8.5,4.25,2,'none'],['Kitchen',0,3.5,10,5,'kitN'],['Room 1',0,8.5,14.25,8,'bedE'],
   ['Room 2',30.25,0,11.25,11.75,'bed'],['Own stair',18.5,0,11.75,5.75,'none'],['Wash space',30.25,11.75,3.75,4.75,'wash'],['Bath 1',14.25,10.5,4.25,6,'bathW'],['Bath 2',34,11.75,7.5,4.75,'bath']]}
@@ -105,7 +105,7 @@ const rect=(x,y,w,h,a='')=>`<rect x="${p(x)}" y="${p(y)}" width="${p(w)}" height
 const line=(a,b,c,d,s='')=>`<line x1="${p(a)}" y1="${p(b)}" x2="${p(c)}" y2="${p(d)}" ${s}/>`;
 const text=(x,y,t,z=11,o={})=>`<text x="${p(x)}" y="${p(y)}" font-size="${z}" text-anchor="middle" dominant-baseline="middle" font-weight="${o.b?600:400}" ${o.r?`transform="rotate(${o.r} ${p(x)} ${p(y)})"`:''} ${o.halo?`stroke="${o.halo}" stroke-width="4" paint-order="stroke" stroke-linejoin="round"`:''} ${o.c?`style="fill:${o.c}"`:''}>${t}</text>`;
 
-const MID={V:{1:1.25,22:21.75,23:22.75,28:28.25,51:50.75,11:11.25},H:{6:6.25,46.5:46.25,49.5:49.75,50:49.75,53:53.25,66:65.75}},mid=(w,a)=>MID[w][a]||a;
+const MID={V:{1:1.25,22:21.75,23:22.75,28:28.25,51:50.75,11:11.25},H:{5:5.25,46.5:46.25,49.5:49.75,50:49.75,53:53.25,66:65.75}},mid=(w,a)=>MID[w][a]||a;
 function door([w,at,from,len,sw,end]){
   at=mid(w,at);
   const h=end?from+len:from,o=end?from:from+len,P=(a,b)=>w=='V'?[a,b]:[b,a];

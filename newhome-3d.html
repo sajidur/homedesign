@@ -34,25 +34,25 @@ const LAND=[[0,0],[53,0],[52,67],[0,68]];
 // Rooms on that side are written with their east edge at x = 51 and then stretched to this line.
 const EAST=y=>52-y/67;
 const HOMES=[
- {id:1,name:'Home 1',x:1,y:6,size:"23' wide land",bld:"Building 44' long, 22' wide, + 1' gap on the west",color:'#dcebf5',outline:[[1,6],[23,6],[23,50],[1,50]],rooms:[
-  ['Room 1 (living / guest)',0,0,13.25,10,'sofa'],
-  ['Room 2',13.25,0,8.75,14.25,'bed'],
-  ['Dining hall',0,10,13.25,13,'dineH'],
-  ['Dining, east side',13.25,14.25,1.75,8.75,'none'],
-  ['Own stair',15,14.25,7,12.5,'none'],
-  ['Kitchen',13.25,26.75,8.75,7.25,'kitE'],
-  ['Passage by stair door',7,23,8,3.75,'none'],
-  ['Wash and passage',7,26.75,6.25,5.5,'wash'],
-  ['Passage by Room 4',10.25,32.25,3,1.75,'none'],
-  ['Common bath',0,23,7,4.75,'bath'],
-  ['Attached bath',0,27.75,7,4.5,'bath'],
-  ['Room 3',0,32.25,10.25,11.75,'bedL'],
-  ['Room 4',10.25,34,11.75,10,'bedN']]},
- {id:2,name:'Home 2',x:28,y:6,size:"25' wide land",bld:"Building 40'-6\" long, 23'-11\" wide at the front and 23'-4\" at the back, 3' open space on the south, + 1' gap on the east",color:'#e3f0e1',outline:[[28,6],[EAST(6),6],[EAST(46.5),46.5],[28,46.5]],rooms:[
-  ['Room 1',0,0,11.5,10+1/12,'bedNW'],['Room 2 (living / guest)',11.5,0,11.5,13,'sofaE'],
-  ['Kitchen',0,10+1/12,7,8.5,'kit'],['Passage',7,10+1/12,4.5,8.5,'hall'],['Dining hall',0,18.5+1/12,11.5,15-1/12,'dineH'],['Room 3',11.5,13,11.5,9.5,'bedN'],['Common bath',11.5,22.5,11.5,4,'bath'],
-  ['Attached bath',11.5,26.5,11.5,4,'bath'],['Own stair',0,33.5,11.5,7,'none'],
-  ['Room 4',11.5,30.5,11.5,10,'bedN']]},
+ {id:1,name:'Home 1',x:1,y:5,size:"23' wide land",bld:"Building 45' long, 22' wide, + 1' gap on the west",color:'#dcebf5',outline:[[1,5],[23,5],[23,50],[1,50]],rooms:[
+  ['Room 1 (living / guest)',0,0,13.25,11,'sofa'],
+  ['Room 2',13.25,0,8.75,15.25,'bed'],
+  ['Dining hall',0,11,13.25,13,'dineH'],
+  ['Dining, east side',13.25,15.25,1.75,8.75,'none'],
+  ['Own stair',15,15.25,7,12.5,'none'],
+  ['Kitchen',13.25,27.75,8.75,7.25,'kitE'],
+  ['Passage by stair door',7,24,8,3.75,'none'],
+  ['Wash and passage',7,27.75,6.25,5.5,'wash'],
+  ['Passage by Room 4',10.25,33.25,3,1.75,'none'],
+  ['Common bath',0,24,7,4.75,'bath'],
+  ['Attached bath',0,28.75,7,4.5,'bath'],
+  ['Room 3',0,33.25,10.25,11.75,'bedL'],
+  ['Room 4',10.25,35,11.75,10,'bedN']]},
+ {id:2,name:'Home 2',x:28,y:5,size:"25' wide land",bld:"Building 41'-6\" long, 23'-11\" wide at the front and 23'-4\" at the back, 3' open space on the south, + 1' gap on the east",color:'#e3f0e1',outline:[[28,5],[EAST(5),5],[EAST(46.5),46.5],[28,46.5]],rooms:[
+  ['Room 1',0,0,11.5,11+1/12,'bedNW'],['Room 2 (living / guest)',11.5,0,11.5,14,'sofaE'],
+  ['Kitchen',0,11+1/12,7,8.5,'kit'],['Passage',7,11+1/12,4.5,8.5,'hall'],['Dining hall',0,19.5+1/12,11.5,15-1/12,'dineH'],['Room 3',11.5,14,11.5,9.5,'bedN'],['Common bath',11.5,23.5,11.5,4,'bath'],
+  ['Attached bath',11.5,27.5,11.5,4,'bath'],['Own stair',0,34.5,11.5,7,'none'],
+  ['Room 4',11.5,31.5,11.5,10,'bedN']]},
  {id:3,name:'Home 3',x:9.5,y:49.5,size:'L-shape',color:'#f8ead6',outline:[[28,49.5],[EAST(49.5),49.5],[EAST(66),66],[9.5,66],[9.5,53],[28,53]],rooms:[
   ['Living',18.5,5.75,11.75,10.75,'liv'],['Dining',10,3.5,8.5,5,'dineS'],['Dining, south side',14.25,8.5,4.25,2,'none'],['Kitchen',0,3.5,10,5,'kitN'],['Room 1',0,8.5,14.25,8,'bedE'],
   ['Room 2',30.25,0,11.25,11.75,'bed'],['Own stair',18.5,0,11.75,5.75,'none'],['Wash space',30.25,11.75,3.75,4.75,'wash'],['Bath 1',14.25,10.5,4.25,6,'bathW'],['Bath 2',34,11.75,7.5,4.75,'bath']]}
@@ -98,16 +98,16 @@ const DOORS=[
 // Openings without a door: [wall, fixed coordinate, start, width]
 const OPEN=[['V',14.25,20.55,8.2],['H',29,8.3,7.4],['H',32.75,8.3,5.65],['H',38.25,11.55,2.4],['V',28.25,53.5,6.2],['H',55.25,28.5,3],['H',58,24.05,3.9],['V',39.75,62.9,2.5],['H',24.5+1/12,35.3,3.9]];
 const ENTRY={
- g:[['H',6,10.3,3,1,1],['V',23,29.6,2.8,-1,1],['H',6,40.6,3,1,0],['V',28,43.1,2.8,1,1],['V',28,50.05,2.9,1,0]],
+ g:[['H',5,10.3,3,1,1],['V',23,29.6,2.8,-1,1],['H',5,40.6,3,1,0],['V',28,43.1,2.8,1,1],['V',28,50.05,2.9,1,0]],
  u:[]};
 const WINDOWS=[
- ['H',6,3,5],['H',6,16.5,4],['V',1,9,4],['V',23,10.5,4],['V',1,20,5],['V',23,24,3.5],['V',23,34,4],['V',1,30.8,1.5],['V',1,35.4,1.5],
+ ['H',5,3,5],['H',5,16.5,4],['V',1,9,4],['V',23,10.5,4],['V',1,20,5],['V',23,24,3.5],['V',23,34,4],['V',1,30.8,1.5],['V',1,35.4,1.5],
  ['V',1,42,4],['H',50,3.5,5],['H',50,14,5],['V',23,42.5,4],
- ['H',6,31.4,5],['H',6,45,5],['V',28,9,4],['V',51,10,4],['V',51,21,4],['V',51,29.5,1.5],['V',51,33.8,1.5],['V',51,40.5,4],['V',28,18.3,4],['V',28,26.5,4.5],['V',28,33.5,4.5],['H',46.5,43,4],['H',46.5,32.8,3],['H',49.5,45,4],['H',49.5,33,3],['H',53,23,4],
+ ['H',5,31.4,5],['H',5,45,5],['V',28,9,4],['V',51,10,4],['V',51,21,4],['V',51,29.5,1.5],['V',51,33.8,1.5],['V',51,40.5,4],['V',28,18.3,4],['V',28,26.5,4.5],['V',28,33.5,4.5],['H',46.5,43,4],['H',46.5,32.8,3],['H',49.5,45,4],['H',49.5,33,3],['H',53,23,4],
  ['H',53,11.5,5],['H',66,13,6],['H',66,25,1.6],['H',66,32,6],['V',51,54,4],['V',51,62.7,1.6]];
 
 const ft=v=>{let i=Math.round(v*12-1e-6);return Math.floor(i/12)+"'"+(i%12?'-'+i%12+'"':'')};
-const MID={V:{1:1.25,22:21.75,23:22.75,28:28.25,51:50.75,11:11.25},H:{6:6.25,46.5:46.25,49.5:49.75,50:49.75,53:53.25,66:65.75}};
+const MID={V:{1:1.25,22:21.75,23:22.75,28:28.25,51:50.75,11:11.25},H:{5:5.25,46.5:46.25,49.5:49.75,50:49.75,53:53.25,66:65.75}};
 let RECTS=[];const rect=(x,y,w,h)=>{RECTS.push([x,y,w,h]);return ""};
 function furn(k,x,y,w,h){
   const a='fill="#fff" fill-opacity=".65" stroke="#9aa7b2"';
@@ -188,7 +188,7 @@ const solid=(...b)=>SOL.push(b);
 const oRect=([w,a,f,l],g=0)=>w=='V'?[a-.56,f-g,a+.56,f+l+g]:[f-g,a-.56,f+l+g,a+.56];
 const in3=([w,a,f,l])=>{const m=MID[w][a]||a,c=f+l/2;return homeAt(...(w=='V'?[m,c]:[c,m]))==3};
 function openings(L){
-  let d=[...DOORS,...(L?ENTRY.u:ENTRY.g)],win=[...WINDOWS,...(L?[['H',6,10.3,3],['V',23,29.9,2.4],['H',6,40.6,3],['V',28,43.3,2.4],['V',28,50.3,2.4]]:[])],op=OPEN;
+  let d=[...DOORS,...(L?ENTRY.u:ENTRY.g)],win=[...WINDOWS,...(L?[['H',5,10.3,3],['V',23,29.9,2.4],['H',5,40.6,3],['V',28,43.3,2.4],['V',28,50.3,2.4]]:[])],op=OPEN;
   if(L){const own=(a,b)=>[...a.filter(q=>!in3(q)),...b];d=own(d,UP3.doors);win=own(win,UP3.win);op=own(op,UP3.open)}
   return {d,win,op,all:[...d.map(q=>({t:'d',r:oRect(q)})),...op.map(q=>({t:'o',r:oRect(q,.06)})),...win.map(q=>({t:q[3]<=2?'v':'w',r:oRect(q)}))]};
 }
