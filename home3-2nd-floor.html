@@ -66,9 +66,9 @@ const HOMES=[
   ['Kitchen',0,10+1/12,7,8.5,'kit'],['Passage',7,10+1/12,4.5,8.5,'hall'],['Dining hall',0,18.5+1/12,11.5,15-1/12,'dineH'],['Room 3',11.5,13,11.5,9.5,'bedN'],['Common bath',11.5,22.5,11.5,4,'bath'],
   ['Attached bath',11.5,26.5,11.5,4,'bath'],['Own stair',0,33.5,11.5,7,'none'],
   ['Room 4',11.5,30.5,11.5,10,'bedN']]},
- {id:3,name:'Home 3',x:9,y:49.5,size:'L-shape',color:'#f8ead6',outline:[[28,49.5],[EAST(49.5),49.5],[EAST(66),66],[9,66],[9,53],[28,53]],rooms:[
-  ['Living',19,5.75,11.75,10.75,'liv'],['Dining',10.5,3.5,8.5,5,'dineS'],['Dining, south side',14.75,8.5,4.25,2,'none'],['Kitchen',0,3.5,10.5,5,'kitN'],['Room 1',0,8.5,14.75,8,'bedE'],
-  ['Room 2',30.75,0,11.25,11.75,'bed'],['Own stair',19,0,11.75,5.75,'none'],['Wash space',30.75,11.75,3.75,4.75,'wash'],['Bath 1',14.75,10.5,4.25,6,'bathW'],['Bath 2',34.5,11.75,7.5,4.75,'bath']]}
+ {id:3,name:'Home 3',x:9.5,y:49.5,size:'L-shape',color:'#f8ead6',outline:[[28,49.5],[EAST(49.5),49.5],[EAST(66),66],[9.5,66],[9.5,53],[28,53]],rooms:[
+  ['Living',18.5,5.75,11.75,10.75,'liv'],['Dining',10,3.5,8.5,5,'dineS'],['Dining, south side',14.25,8.5,4.25,2,'none'],['Kitchen',0,3.5,10,5,'kitN'],['Room 1',0,8.5,14.25,8,'bedE'],
+  ['Room 2',30.25,0,11.25,11.75,'bed'],['Own stair',18.5,0,11.75,5.75,'none'],['Wash space',30.25,11.75,3.75,4.75,'wash'],['Bath 1',14.25,10.5,4.25,6,'bathW'],['Bath 2',34,11.75,7.5,4.75,'bath']]}
 ];
 // Room rectangles above run to wall lines. clear() takes off the 6 in walls: outside walls stand fully
 // inside the home (0.5 ft), inside walls are shared by two rooms (0.25 ft each).
@@ -89,7 +89,7 @@ const built=H=>Math.abs(H.outline.reduce((t,q,i)=>{const n=H.outline[(i+1)%H.out
 const inside=H=>H.rooms.reduce((t,q)=>{const c=clear(H,q);return t+c.w*c.h},0);
 
 const H=HOMES[2], ROOMS=[
- ['Room 1',9,53,9.25,13,'bedW'],['Room 2',18.25,56.25,9.75,9.75,'bedN'],['Room 3',36.75,58.25,14.25,7.75,'bed1'],['Room 4',39.75,49.5,11.25,8.75,'bedN'],
+ ['Room 1',9.5,53,8.75,13,'bedW'],['Room 2',18.25,56.25,9.75,9.75,'bedN'],['Room 3',36.75,58.25,14.25,7.75,'bed1'],['Room 4',39.75,49.5,11.25,8.75,'bedN'],
  ['Bath 1',28,58.25,4.5,7.75,'bathT'],['Bath 2',32.5,58.25,4.25,7.75,'bathT'],['West passage',18.25,53,9.75,3.25,'pass'],['East passage',28,55.25,11.75,3,'pass'],['Stair',28,49.5,11.75,5.75,'stair']];
 const C=ROOMS.map(q=>({n:q[0],k:q[5],...clear(H,[q[0],q[1]-H.x,q[2]-H.y,q[3],q[4]])}));
 const T={x:28.5,y:50,w:11,h:5,flight:2.375,x0:31.5,treads:7,tread:.75};
@@ -181,7 +181,7 @@ function draw(){
     if(c.k=='pass'){s+=text(cx+(c.x>28?1.2:0),cy,L[0]+', '+L[1],12);continue}
     L.forEach((t,i)=>s+=text(cx,cy+(i-1)*.78,t,i?13:15,{b:!i,halo:H.color}))}
   if(st.dims){const X=(y,a)=>a.slice(1).forEach((q,i)=>s+=dim(a[i][0],y,q[0],y,q[1])),Y=(x,a)=>a.slice(1).forEach((q,i)=>s+=dim(x,a[i][0],x,q[0],q[1]));
-    X(69,[[9],[28,"19'"],[51,"about 23'"]]);X(70.3,[[9],[51,"Home 3: about 42'"]]);Y(7,[[53],[66,"13'"]]);Y(54,[[49.5],[66,"16'-6\""]]);}
+    X(69,[[9.5],[28,"18'-6\""],[51,"about 23'"]]);X(70.3,[[9.5],[51,"Home 3: about 41'-6\""]]);Y(7,[[53],[66,"13'"]]);Y(54,[[49.5],[66,"16'-6\""]]);}
   s+=`<g transform="translate(${p(54.3)} ${p(46.4)})"><path d="M0 -24L8 12L0 5L-8 12Z" fill="#1d2733"/><text y="28" font-size="14" font-weight="600" text-anchor="middle">N</text></g>`;
   document.getElementById('plan').innerHTML=`<svg viewBox="${[5.5,44.7,50.5,26.8].map(p).join(' ')}" role="img" aria-label="Second floor plan of Home 3 with four rooms"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1d2733"/></marker></defs>${s}</svg>`;
   document.getElementById('b-f').setAttribute('aria-pressed',st.furn);document.getElementById('b-d').setAttribute('aria-pressed',st.dims);
