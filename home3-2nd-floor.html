@@ -62,12 +62,13 @@ const HOMES=[
   ['Room 3',0,32.25,10.25,11.75,'bedL'],
   ['Room 4',10.25,34,11.75,10,'bedN']]},
  {id:2,name:'Home 2',x:28,y:6,size:"25' wide land",bld:"Building 40'-6\" long, 23'-11\" wide at the front and 23'-4\" at the back, 3' open space on the south, + 1' gap on the east",color:'#e3f0e1',outline:[[28,6],[EAST(6),6],[EAST(46.5),46.5],[28,46.5]],rooms:[
-  ['Room 1 (living / guest)',0,0,11.5,10,'sofaW'],['Room 2',11.5,0,11.5,13,'bed'],
-  ['Dining hall',0,10,11.5,9.5,'dineH'],['Room 3',11.5,13,11.5,9.5,'bedN'],['Common bath',11.5,22.5,11.5,4.125,'bath'],
-  ['Attached bath',11.5,26.625,11.5,4.125,'bath'],['Kitchen',0,19.5,7,8.25,'kit'],['Own stair',0,27.75,7,12.75,'none'],['Passage',7,19.5,4.5,21,'hall'],['Room 4',11.5,30.75,11.5,9.75,'bedN']]},
+  ['Room 1',0,0,11.5,10+1/12,'bedNW'],['Room 2 (living / guest)',11.5,0,11.5,13,'sofaE'],
+  ['Kitchen',0,10+1/12,7,8.5,'kit'],['Passage',7,10+1/12,4.5,8.5,'hall'],['Dining hall',0,18.5+1/12,11.5,15-1/12,'dineH'],['Room 3',11.5,13,11.5,9.5,'bedN'],['Common bath',11.5,22.5,11.5,4,'bath'],
+  ['Attached bath',11.5,26.5,11.5,4,'bath'],['Own stair',0,33.5,11.5,7,'none'],
+  ['Room 4',11.5,30.5,11.5,10,'bedN']]},
  {id:3,name:'Home 3',x:9,y:49.5,size:'L-shape',color:'#f8ead6',outline:[[28,49.5],[EAST(49.5),49.5],[EAST(66),66],[9,66],[9,53],[28,53]],rooms:[
-  ['Living',19,7,12.75,9.5,'liv'],['Dining',10.5,3.5,8.5,5,'dineS'],['Dining, south side',14.75,8.5,4.25,2,'none'],['Kitchen',0,3.5,10.5,5,'kitN'],['Room 1',0,8.5,14.75,8,'bedE'],
-  ['Room 2',31.75,0,10.25,11.75,'bed'],['Own stair',19,0,12.75,7,'none'],['Wash space',31.75,11.75,3.75,4.75,'wash'],['Bath 1',14.75,10.5,4.25,6,'bathW'],['Bath 2',35.5,11.75,6.5,4.75,'bath']]}
+  ['Living',19,7,11.75,9.5,'liv'],['Dining',10.5,3.5,8.5,5,'dineS'],['Dining, south side',14.75,8.5,4.25,2,'none'],['Kitchen',0,3.5,10.5,5,'kitN'],['Room 1',0,8.5,14.75,8,'bedE'],
+  ['Room 2',30.75,0,11.25,11.75,'bed'],['Own stair',19,0,11.75,7,'none'],['Wash space',30.75,11.75,3.75,4.75,'wash'],['Bath 1',14.75,10.5,4.25,6,'bathW'],['Bath 2',34.5,11.75,7.5,4.75,'bath']]}
 ];
 // Room rectangles above run to wall lines. clear() takes off the 6 in walls: outside walls stand fully
 // inside the home (0.5 ft), inside walls are shared by two rooms (0.25 ft each).
@@ -88,14 +89,14 @@ const built=H=>Math.abs(H.outline.reduce((t,q,i)=>{const n=H.outline[(i+1)%H.out
 const inside=H=>H.rooms.reduce((t,q)=>{const c=clear(H,q);return t+c.w*c.h},0);
 
 const H=HOMES[2], ROOMS=[
- ['Room 1',9,53,9.25,13,'bedW'],['Room 2',18.25,56.25,9.75,9.75,'bedN'],['Room 3',37.75,59.5,13.25,6.5,'bed1'],['Room 4',40.75,49.5,10.25,10,'bedN'],
- ['Bath 1',28,59.5,5,6.5,'bathW'],['Bath 2',33,59.5,4.75,6.5,'bathW'],['West passage',18.25,53,9.75,3.25,'pass'],['East passage',28,56.5,12.75,3,'pass'],['Stair',28,49.5,12.75,7,'stair']];
+ ['Room 1',9,53,9.25,13,'bedW'],['Room 2',18.25,56.25,9.75,9.75,'bedN'],['Room 3',36.75,59.5,14.25,6.5,'bed1'],['Room 4',39.75,49.5,11.25,10,'bedN'],
+ ['Bath 1',28,59.5,4.5,6.5,'bathT'],['Bath 2',32.5,59.5,4.25,6.5,'bathT'],['West passage',18.25,53,9.75,3.25,'pass'],['East passage',28,56.5,11.75,3,'pass'],['Stair',28,49.5,11.75,7,'stair']];
 const C=ROOMS.map(q=>({n:q[0],k:q[5],...clear(H,[q[0],q[1]-H.x,q[2]-H.y,q[3],q[4]])}));
-const T={x:28.5,y:50,w:12,h:6.25,flight:3,x0:31.5,treads:8,tread:.75};
+const T={x:28.5,y:50,w:11,h:6.25,flight:3,x0:31.5,treads:7,tread:.75};
 // [wall, fixed coordinate, start, width, swing (+1 east/south), hinge at end?]
-const DOORS=[['V',18.25,53.55,2.4,-1,0],['H',56.25,18.7,2.6,1,0],['H',59.5,38.05,2.4,1,0],['V',40.75,56.8,2.4,1,1],['H',59.5,30.3,2.4,1,1],['H',59.5,35.05,2.4,1,1]];
+const DOORS=[['V',18.25,53.55,2.4,-1,0],['H',56.25,18.7,2.6,1,0],['H',59.5,37.05,2.4,1,0],['V',39.75,56.8,2.4,1,1],['H',59.5,29.8,2.4,1,1],['H',59.5,34.05,2.4,1,1]];
 const OPEN=[['V',28.25,53.6,2.35],['H',56.5,28.65,2.7]];
-const WINDOWS=[['H',53,11.5,5],['H',66,11.5,5],['H',53,21.5,4],['H',66,20.7,5],['H',66,29.9,1.7],['H',66,34.6,1.7],['H',66,41.5,5],['V',51,61.2,3],['V',51,52.5,4],['H',49.5,43.5,4],['H',49.5,33,3],['V',28,50.4,2.4]];
+const WINDOWS=[['H',53,11.5,5],['H',66,11.5,5],['H',53,21.5,4],['H',66,20.7,5],['H',66,29.5,1.7],['H',66,33.8,1.7],['H',66,41.5,5],['V',51,61.2,3],['V',51,52.5,4],['H',49.5,43.5,4],['H',49.5,33,3],['V',28,50.4,2.4]];
 const S=22, st={furn:true,dims:true};
 const p=v=>+(v*S).toFixed(2);
 const ft=v=>{let i=Math.round(v*12-1e-6);return Math.floor(i/12)+"'"+(i%12?'-'+i%12+'"':'')};
@@ -125,10 +126,12 @@ function furn(k,x,y,w,h){
   switch(k){
    case'bed':return north?rect(x+w/2-2.5,y+1,5,6.5,a+' rx="3"')+rect(x+w/2-2.2,y+1.2,4.4,1.1,a+' rx="3"'):bed(x+w/2-2.5,y+h-7.5,5,6.5);
    case'bed1':return rect(x+w-6.7,y+h-3.5,6.3,3.2,a+' rx="3"')+rect(x+w-1.6,y+h-3.2,1,2.6,a+' rx="3"');
+   case'bathT':return rect(x+.3,y+2.6,1.4,1.2,a)+rect(x+.3,y+h-2,1.4,1.8,a+' rx="8"');
    case'bedS':return bed(x+.6,y+h-7,3.2,6.3);
    case'sofa':return rect(x+1,y+1,7,2.4,a+' rx="4"')+rect(x+1,y+4,2.4,4.5,a+' rx="4"');
    case'bedW':return bed(x+.6,y+h-7.1,5,6.5);
    case'bedL':return bed(x+.2,y+h-7,4.8,6.5);
+   case'bedNW':return rect(x+.8,y+1.2,5,6.4,a+' rx="3"')+rect(x+1.1,y+1.4,4.4,1.1,a+' rx="3"');
    case'bedN':return rect(x+w-5.8,y+1.2,5,6.4,a+' rx="3"')+rect(x+w-5.5,y+1.4,4.4,1.1,a+' rx="3"');
    case'dineC':{const X=x+w/2,Y=y+h/2+1;return rect(X-1.25,Y-1.7,2.5,3.4,a+' rx="3"')+[[-.45,-2.3],[-.45,1.5],[-1.85,-.45],[.95,-.45]].map(q=>rect(X+q[0],Y+q[1],.9,.9,a)).join('')}
    case'bedE':return rect(x+.2,y+h-5.2,6.5,5,a+' rx="3"')+rect(x+.5,y+h-4.9,1.1,4.4,a+' rx="3"');
@@ -137,6 +140,7 @@ function furn(k,x,y,w,h){
    case'wash':return rect(x+.15,y+.1,1.5,1.1,a);
    case'kitS':return rect(x+.3,y+.4,1.7,h-.8,a);
    case'sofaW':return rect(x+.5,y+1,2.3,7,a+' rx="4"');
+   case'sofaE':return rect(x+w-3,y+3.6,2.4,7,a+' rx="4"')+rect(x+4.3,y+h-2.7,4,2.4,a+' rx="4"');
    case'sofa3':return rect(x+10,y+.6,5.3,2.2,a+' rx="4"');
    case'dine':return rect(x+w/2-1.6,y+h/2+.3,3.2,5,a+' rx="3"')+[0,1,2].map(i=>rect(x+w/2-2.8,y+h/2+.7+i*1.5,.9,1,a)+rect(x+w/2+1.9,y+h/2+.7+i*1.5,.9,1,a)).join('');
    case'kit':return rect(x+.3,y+.4,1.9,h-.8,a);
@@ -153,7 +157,7 @@ function dim(a,b,c,d,t,off=0){
   return line(a,b,c,d,k)+tk(a,b)+tk(c,d)+text((a+c)/2+(v?off:0),(b+d)/2+(v?0:off),t,12,{r:v?-90:0,halo:'#fff'});
 }
 
-const LABEL={bedW:[1.2,2.7],bedN:[-2.75,5],bed1:[-2.9,2.9],bathW:[.25,3.2],pass:[0,0]};
+const LABEL={bedW:[1.2,2.7],bedN:[-2.75,5],bed1:[-2.9,2.9],bathT:[.1,1.5],pass:[0,0]};
 function draw(){
   let s=`<polygon points="${[[8,46.5],[53-46.5/67,46.5],[52,67],[8,67.85]].map(q=>q.map(p).join()).join(' ')}" fill="#f6ead2"/>`;
   s+=rect(8,46.5,20,6.5,'fill="#e9ecef"')+rect(28,46.5,24.3,3,'fill="#cfe6c9"')+text(40,48,'3 ft open space (Home 2)',12)+text(25.5,49.6,'Internal road',12)+text(14.5,49.6,'3 ft path',12);
@@ -170,8 +174,8 @@ function draw(){
     s+=rect(xe,T.y,T.x+T.w-xe,T.h,k)+rect(T.x0,T.y,xe-T.x0,T.flight,k)+rect(T.x0,y2,xe-T.x0,T.flight,k);
     for(let i=1;i<T.treads;i++){const x=T.x0+i*T.tread;s+=line(x,T.y,x,T.y+T.flight,c+' stroke-width=".8"')+line(x,y2,x,T.y+T.h,c+' stroke-width=".8"')}
     s+=line(T.x0,T.y,T.x0,T.y+T.flight,'stroke="#1d2733" stroke-width="3"');
-    s+=`<path d="M${p(T.x0+.3)} ${p(51.5)}H${p(39)}V${p(54.75)}H${p(T.x0+.2)}" fill="none" stroke="#1d2733" stroke-width="1.6" marker-end="url(#ar)"/>`;
-    s+=text(35.2,52.6,"Stair 12' × 6'-3\"",13,{b:1,halo:'#f3d09a'})+text(30,51.6,'Landing',12,{b:1});
+    s+=`<path d="M${p(T.x0+.3)} ${p(51.5)}H${p(38.1)}V${p(54.75)}H${p(T.x0+.2)}" fill="none" stroke="#1d2733" stroke-width="1.6" marker-end="url(#ar)"/>`;
+    s+=text(35,52.6,"Stair 11' × 6'-3\"",13,{b:1,halo:'#f3d09a'})+text(30,51.6,'Landing',12,{b:1});
   }
   for(const c of C){const o=LABEL[c.k];if(!o)continue;const cx=c.x+c.w/2+o[0],cy=o[1]?c.y+o[1]:c.y+c.h/2,L=[c.n,ft(c.w)+' × '+ft(c.h),(Math.round(c.w*c.h*10)/10)+' sft'];
     if(c.k=='pass'){s+=text(cx+(c.x>28?1.2:0),cy,L[0]+', '+L[1],12);continue}

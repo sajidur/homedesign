@@ -63,12 +63,13 @@ const HOMES=[
   ['Room 3',0,32.25,10.25,11.75,'bedL'],
   ['Room 4',10.25,34,11.75,10,'bedN']]},
  {id:2,name:'Home 2',x:28,y:6,size:"25' wide land",bld:"Building 40'-6\" long, 23'-11\" wide at the front and 23'-4\" at the back, 3' open space on the south, + 1' gap on the east",color:'#e3f0e1',outline:[[28,6],[EAST(6),6],[EAST(46.5),46.5],[28,46.5]],rooms:[
-  ['Room 1 (living / guest)',0,0,11.5,10,'sofaW'],['Room 2',11.5,0,11.5,13,'bed'],
-  ['Dining hall',0,10,11.5,9.5,'dineH'],['Room 3',11.5,13,11.5,9.5,'bedN'],['Common bath',11.5,22.5,11.5,4.125,'bath'],
-  ['Attached bath',11.5,26.625,11.5,4.125,'bath'],['Kitchen',0,19.5,7,8.25,'kit'],['Own stair',0,27.75,7,12.75,'none'],['Passage',7,19.5,4.5,21,'hall'],['Room 4',11.5,30.75,11.5,9.75,'bedN']]},
+  ['Room 1',0,0,11.5,10+1/12,'bedNW'],['Room 2 (living / guest)',11.5,0,11.5,13,'sofaE'],
+  ['Kitchen',0,10+1/12,7,8.5,'kit'],['Passage',7,10+1/12,4.5,8.5,'hall'],['Dining hall',0,18.5+1/12,11.5,15-1/12,'dineH'],['Room 3',11.5,13,11.5,9.5,'bedN'],['Common bath',11.5,22.5,11.5,4,'bath'],
+  ['Attached bath',11.5,26.5,11.5,4,'bath'],['Own stair',0,33.5,11.5,7,'none'],
+  ['Room 4',11.5,30.5,11.5,10,'bedN']]},
  {id:3,name:'Home 3',x:9,y:49.5,size:'L-shape',color:'#f8ead6',outline:[[28,49.5],[EAST(49.5),49.5],[EAST(66),66],[9,66],[9,53],[28,53]],rooms:[
-  ['Living',19,7,12.75,9.5,'liv'],['Dining',10.5,3.5,8.5,5,'dineS'],['Dining, south side',14.75,8.5,4.25,2,'none'],['Kitchen',0,3.5,10.5,5,'kitN'],['Room 1',0,8.5,14.75,8,'bedE'],
-  ['Room 2',31.75,0,10.25,11.75,'bed'],['Own stair',19,0,12.75,7,'none'],['Wash space',31.75,11.75,3.75,4.75,'wash'],['Bath 1',14.75,10.5,4.25,6,'bathW'],['Bath 2',35.5,11.75,6.5,4.75,'bath']]}
+  ['Living',19,7,11.75,9.5,'liv'],['Dining',10.5,3.5,8.5,5,'dineS'],['Dining, south side',14.75,8.5,4.25,2,'none'],['Kitchen',0,3.5,10.5,5,'kitN'],['Room 1',0,8.5,14.75,8,'bedE'],
+  ['Room 2',30.75,0,11.25,11.75,'bed'],['Own stair',19,0,11.75,7,'none'],['Wash space',30.75,11.75,3.75,4.75,'wash'],['Bath 1',14.75,10.5,4.25,6,'bathW'],['Bath 2',34.5,11.75,7.5,4.75,'bath']]}
 ];
 // Room rectangles above run to wall lines. clear() takes off the 6 in walls: outside walls stand fully
 // inside the home (0.5 ft), inside walls are shared by two rooms (0.25 ft each).
@@ -88,9 +89,9 @@ function clear(H,q){
 const built=H=>Math.abs(H.outline.reduce((t,q,i)=>{const n=H.outline[(i+1)%H.outline.length];return t+q[0]*n[1]-n[0]*q[1]},0))/2;
 const inside=H=>H.rooms.reduce((t,q)=>{const c=clear(H,q);return t+c.w*c.h},0);
 const COW={x:1,y:56.75,w:8,h:10};
-// Home 2 stair: runs north-south, middle landing at the north end, entry at the south end by the internal road.
+// Home 2 stair: runs east-west, middle landing at the east end, entry at the west end by the internal road.
 // Home 3 stair: runs east-west, middle landing at the east end, entry at the west end by the internal road.
-const STAIR2={x:28.5,y:34,w:6.25,h:12,flight:3,y0:37,treads:8,tread:.75}, STAIR3={x:28.5,y:50,w:12,h:6.25,flight:3,x0:31.5,treads:8,tread:.75}, ROAD=5, ROAD_END=53;
+const STAIR2={x:28.5,y:39.75,w:10.75,h:6.25,flight:3,x0:31.25,treads:7,tread:.75}, STAIR3={x:28.5,y:50,w:11,h:6.25,flight:3,x0:31.5,treads:7,tread:.75}, ROAD=5, ROAD_END=53;
 const ROADPOLY=[[23,ROAD],[28,ROAD],[28,ROAD_END],[23,ROAD_END]];
 // Land of each home, including its open gaps. The back path lies in Home 1's area but is counted apart. The west open space belongs to Home 3.
 const SOUTH=x=>68-x/52, LANDEAST=y=>53-y/67;
@@ -105,18 +106,18 @@ const STAIR1={x:16.25,y:20.5,w:6.25,h:12,flight:3,y0:23.5,treads:8,tread:.75};
 const DOORS=[
  ['V',14.25,16.4,2.5,1,0],['V',16,29.6,2.7,-1,1],['H',16,11.55,2.4,-1,0],['V',8,29.65,2.5,-1,0],['V',14.25,33.4,2.6,1,0],
  ['H',38.25,8.3,2.6,1,0],['H',40,11.55,2.4,1,0],['H',38.25,3.6,2.5,-1,0],
- ['H',16,33,3,-1,0],['V',39.5,16.25,2.5,1,0],['V',39.5,22.5,2.7,1,1],['V',39.5,28.8,2.5,1,0],
- ['V',35,29.5,2.6,-1,0],['V',35,43.1,2.7,1,0],['V',39.5,37.05,2.5,1,0],['H',36.75,40.5,2.5,-1,0],
- ['V',19.5,55.1,2.5,-1,1],['H',58,20.4,2.8,1,1],['H',56.5,28.65,2.7,1,0],['V',40.75,57.5,2.7,1,0],['V',28,60.4,2.4,-1,0],['V',44.5,62.9,2.4,1,0]];
+ ['H',16+1/12,36.4,2.6,-1,1],['V',39.5,16.34,2.4,1,1],['V',39.5,25,2.7,1,1],['V',39.5,28.9,2.5,1,0],
+ ['V',35,21.5,2.6,-1,1],['H',39.5,28.6,2.5,1,0],['V',39.5,36.8,2.4,1,0],['H',36.5,42.5,2.5,-1,0],
+ ['V',19.5,55.1,2.5,-1,1],['H',58,20.4,2.8,1,1],['H',56.5,28.65,2.7,1,0],['V',39.75,57.5,2.7,1,0],['V',28,60.4,2.4,-1,0],['V',43.5,62.9,2.4,1,0]];
 // Openings without a door: [wall, fixed coordinate, start, width]
-const OPEN=[['V',14.25,20.55,8.2],['H',29,8.3,7.4],['H',32.75,8.3,5.65],['H',38.25,11.55,2.4],['V',28.25,56.8,2.9],['H',58,24.05,3.9],['V',40.75,62.9,2.5],['H',25.5,35.3,3.9]];
+const OPEN=[['V',14.25,20.55,8.2],['H',29,8.3,7.4],['H',32.75,8.3,5.65],['H',38.25,11.55,2.4],['V',28.25,56.8,2.9],['H',58,24.05,3.9],['V',39.75,62.9,2.5],['H',24.5+1/12,35.3,3.9]];
 const ENTRY={
- g:[['H',6,10.3,3,1,1],['V',23,29.6,2.8,-1,1],['H',6,35.5,3,1,1],['V',28,43.1,2.8,1,1],['V',28,50.05,2.9,1,0]],
+ g:[['H',6,10.3,3,1,1],['V',23,29.6,2.8,-1,1],['H',6,40.6,3,1,0],['V',28,43.1,2.8,1,1],['V',28,50.05,2.9,1,0]],
  u:[]};
 const WINDOWS=[
  ['H',6,3,5],['H',6,16.5,4],['V',1,9,4],['V',23,10.5,4],['V',1,20,5],['V',23,24,3.5],['V',23,34,4],['V',1,30.8,1.5],['V',1,35.4,1.5],
  ['V',1,42,4],['H',50,3.5,5],['H',50,14,5],['V',23,42.5,4],
- ['H',6,29.5,4.5],['H',6,43,5],['V',28,9,4],['V',51,10,4],['V',51,21,4],['V',51,29.5,1.5],['V',51,33.8,1.5],['V',51,40.5,4],['V',28,18.8,4],['V',28,27.5,4],['V',28,37.8,4],['H',46.5,41,4],['H',46.5,36,2.5],['H',49.5,46,4],['H',49.5,33,3],['H',53,23,4],
+ ['H',6,31.4,5],['H',6,45,5],['V',28,9,4],['V',51,10,4],['V',51,21,4],['V',51,29.5,1.5],['V',51,33.8,1.5],['V',51,40.5,4],['V',28,18.3,4],['V',28,26.5,4.5],['V',28,33.5,4.5],['H',46.5,43,4],['H',46.5,32.8,3],['H',49.5,45,4],['H',49.5,33,3],['H',53,23,4],
  ['H',53,11.5,5],['H',66,13,6],['H',66,25,1.6],['H',66,32,6],['V',51,54,4],['V',51,62.7,1.6]];
 
 const S=14, st={floor:'g',furn:true,dims:true,scale:true};
@@ -151,6 +152,7 @@ function furn(k,x,y,w,h){
    case'sofa':return rect(x+1,y+1,7,2.4,a+' rx="4"')+rect(x+1,y+4,2.4,4.5,a+' rx="4"');
    case'bedW':return bed(x+.6,y+h-7.1,5,6.5);
    case'bedL':return bed(x+.2,y+h-7,4.8,6.5);
+   case'bedNW':return rect(x+.8,y+1.2,5,6.4,a+' rx="3"')+rect(x+1.1,y+1.4,4.4,1.1,a+' rx="3"');
    case'bedN':return rect(x+w-5.8,y+1.2,5,6.4,a+' rx="3"')+rect(x+w-5.5,y+1.4,4.4,1.1,a+' rx="3"');
    case'dineC':{const X=x+w/2,Y=y+h/2+1;return rect(X-1.25,Y-1.7,2.5,3.4,a+' rx="3"')+[[-.45,-2.3],[-.45,1.5],[-1.85,-.45],[.95,-.45]].map(q=>rect(X+q[0],Y+q[1],.9,.9,a)).join('')}
    case'bedE':return rect(x+.2,y+h-5.2,6.5,5,a+' rx="3"')+rect(x+.5,y+h-4.9,1.1,4.4,a+' rx="3"');
@@ -159,6 +161,7 @@ function furn(k,x,y,w,h){
    case'wash':return rect(x+.15,y+.1,1.5,1.1,a);
    case'kitS':return rect(x+.3,y+.4,1.7,h-.8,a);
    case'sofaW':return rect(x+.5,y+1,2.3,7,a+' rx="4"');
+   case'sofaE':return rect(x+w-3,y+3.6,2.4,7,a+' rx="4"')+rect(x+4.3,y+h-2.7,4,2.4,a+' rx="4"');
    case'sofa3':return rect(x+10,y+.6,5.3,2.2,a+' rx="4"');
    case'dine':return rect(x+w/2-1.6,y+h/2+.3,3.2,5,a+' rx="3"')+[0,1,2].map(i=>rect(x+w/2-2.8,y+h/2+.7+i*1.5,.9,1,a)+rect(x+w/2+1.9,y+h/2+.7+i*1.5,.9,1,a)).join('');
    case'kit':return rect(x+.3,y+.4,1.9,h-.8,a);
@@ -198,14 +201,14 @@ function draw(){
       const z=w<5?9.5:w<9?10.5:12, two=n.includes(' (')&&w<14?n.split(' ('):[n];
       const L=[...two.map((t,i)=>i?'('+t:t),`${ft(w)} × ${ft(h)}`,`${Math.round(w*h*10)/10} sft`];
       const small=k=='kitE'&&h<9.5&&h>6;
-      const cy=y+(small?h/2+1.5:({kitN:h<5?h/2+.8:h/2+1,kit:2.3,dine:h/2-4.2,bathW:h/2+.3,dineH:h<12?3.15:2.6,dineS:3.05,bedE:4,bedN:4.4,sofa3:2.8,bedS:5.6,bath:h<4.3?h/2+.1:h/2-.9,bedW:3.4,bedL:6.3,bed:y<10?h*.8:h<12?2.2:h<13?3.4:3.8}[k]||h/2));
-      const cx=x+w/2+({kitN:1,bathE:-.7,bathW:.8,kit:1.1,sofaW:1,sofa3:-1.2,kitS:.9,bedN:-2.7,bedW:0,bedL:2.2,bedE:3.6,sofa:2.6,kitE:-.6,bath:x<20?.7:-.7,bed:x==28.5&&y>30?-1.9:0}[k]||0);
+      const cy=y+(small?h/2+1.5:({kitN:h<5?h/2+.8:h/2+1,kit:2.3,dine:h/2-4.2,bathW:h/2+.3,dineH:h<12?3.15:2.6,dineS:3.05,bedE:4,bedNW:4.4,bedN:4.4,sofa3:2.8,bedS:5.6,bath:h<4.3?h/2+.1:h/2-.9,bedW:3.4,bedL:6.3,bed:y<10?h*.8:h<12?2.2:h<13?3.4:3.8}[k]||h/2));
+      const cx=x+w/2+({kitN:1,bathE:-.7,bathW:.8,kit:1.1,sofaW:1,sofaE:-1.2,sofa3:-1.2,kitS:.9,bedN:-2.7,bedNW:2.9,bedW:0,bedL:2.2,bedE:3.6,sofa:2.6,kitE:-.6,bath:x<20?.7:-.7,bed:x==28.5&&y>30?-1.9:0}[k]||0);
       L.forEach((t,i)=>s+=text(cx,cy+(i-(L.length-1)/2)*(z/S+.12),t,i==0?z:z-1,{b:i==0,halo:H.color}));
     }
   }
   OPEN.forEach(([w,a,b,l])=>s+=line(...(w=='V'?[a,b,a,b+l]:[b,a,b+l,a]),`stroke="${(w=='V'?b:a)>52?'#f8ead6':(w=='V'?a:b)>=28?'#e3f0e1':'#dcebf5'}" stroke-width="8"`));
   WINDOWS.forEach(q=>s+=win(q));DOORS.forEach(q=>s+=door(q));
-  s+=up?win(['H',6,10.3,3])+win(['V',23,29.9,2.4])+win(['H',6,35.5,3])+win(['V',28,43.3,2.4])+win(['V',28,50.3,2.4]):'';
+  s+=up?win(['H',6,10.3,3])+win(['V',23,29.9,2.4])+win(['H',6,40.6,3])+win(['V',28,43.3,2.4])+win(['V',28,50.3,2.4]):'';
   // Home 1 stair
   {const T=STAIR1,ye=T.y0+T.treads*T.tread,x2=T.x+T.w-T.flight,k='fill="#f3d3c4" stroke="#b3402f" stroke-width="1.2"';
    s+=rect(T.x,T.y,T.w,T.y0-T.y,k)+rect(T.x,T.y0,T.flight,ye-T.y0,k)+rect(x2,T.y0,T.flight,ye-T.y0,k);
@@ -213,24 +216,24 @@ function draw(){
    s+=`<path d="M${p(21)} ${p(ye-.3)}V${p(21.9)}H${p(17.75)}V${p(ye-.4)}" fill="none" stroke="#1d2733" stroke-width="1.4" marker-end="url(#ar)"/>`;
    s+=text(19.4,26,'Home 1 stair',11,{b:1,halo:'#f3d3c4'})+text(19.4,27.1,`${ft(T.w)} × ${ft(T.h)}`,10,{halo:'#f3d3c4'})+text(18.6,31,'Home 1 entry',9.5,{b:1})+text(11.1,33.7,'Wash',9.5)+text(11.8,30.9,'Passage',9.5);}
   // Home 2 stair
-  {const T=STAIR2,ye=T.y0+T.treads*T.tread,x2=T.x+T.w-T.flight,c='stroke="#3d7a35"',k='fill="#c6e2be" stroke-width="1.2" '+c;
-   s+=rect(T.x,T.y,T.w,T.y0-T.y,k)+rect(T.x,T.y0,T.flight,ye-T.y0,k)+rect(x2,T.y0,T.flight,ye-T.y0,k);
-   for(let i=1;i<T.treads;i++){const y=T.y0+i*T.tread;s+=line(T.x,y,T.x+T.flight,y,c+' stroke-width=".8"')+line(x2,y,T.x+T.w,y,c+' stroke-width=".8"')}
-   s+=`<path d="M${p(33.25)} ${p(ye-.3)}V${p(35.4)}H${p(30)}V${p(ye-.4)}" fill="none" stroke="#1d2733" stroke-width="1.4" marker-end="url(#ar)"/>`;
-   s+=text(31.6,39.5,'Home 2 stair',11,{b:1,halo:'#c6e2be'})+text(31.6,40.6,`${ft(T.w)} × ${ft(T.h)}`,10,{halo:'#c6e2be'})+text(32.2,44.5,'Home 2 entry',9.5,{b:1,halo:'#e3f0e1'});}
+  {const T=STAIR2,xe=T.x0+T.treads*T.tread,y2=T.y+T.h-T.flight,c='stroke="#3d7a35"',k='fill="#c6e2be" stroke-width="1.2" '+c;
+   s+=rect(xe,T.y,T.x+T.w-xe,T.h,k)+rect(T.x0,T.y,xe-T.x0,T.flight,k)+rect(T.x0,y2,xe-T.x0,T.flight,k);
+   for(let i=1;i<T.treads;i++){const x=T.x0+i*T.tread;s+=line(x,T.y,x,T.y+T.flight,c+' stroke-width=".8"')+line(x,y2,x,T.y+T.h,c+' stroke-width=".8"')}
+   s+=`<path d="M${p(T.x0+.3)} ${p(45.1)}H${p(38)}V${p(40.6)}H${p(T.x0+.4)}" fill="none" stroke="#1d2733" stroke-width="1.4" marker-end="url(#ar)"/>`;
+   s+=text(33.9,42.4,'Home 2 stair',11,{b:1,halo:'#c6e2be'})+text(33.9,43.5,`${ft(T.w)} × ${ft(T.h)}`,10,{halo:'#c6e2be'})+text(29.95,42.3,'Home 2',9.5,{b:1})+text(29.95,43.1,'entry',9.5,{b:1});}
   // Home 3 stair
   {const T=STAIR3,xe=T.x0+T.treads*T.tread,y2=T.y+T.h-T.flight,c='stroke="#a8651a"',k='fill="#f3d09a" stroke-width="1.2" '+c;
    s+=rect(xe,T.y,T.x+T.w-xe,T.h,k)+rect(T.x0,T.y,xe-T.x0,T.flight,k)+rect(T.x0,y2,xe-T.x0,T.flight,k);
    for(let i=1;i<T.treads;i++){const x=T.x0+i*T.tread;s+=line(x,T.y,x,T.y+T.flight,c+' stroke-width=".8"')+line(x,y2,x,T.y+T.h,c+' stroke-width=".8"')}
-   s+=`<path d="M${p(T.x0+.3)} ${p(50.9)}H${p(39)}V${p(55.4)}H${p(T.x0+.4)}" fill="none" stroke="#1d2733" stroke-width="1.4" marker-end="url(#ar)"/>`;
-   s+=text(34.5,52.7,'Home 3 stair',11,{b:1,halo:'#f3d09a'})+text(34.5,53.8,`${ft(T.w)} × ${ft(T.h)}`,10,{halo:'#f3d09a'})+text(30,54.1,'Home 3',9.5,{b:1})+text(30,55,'entry',9.5,{b:1})+text(42.6,63.6,'Wash',9.5)+text(40,48,'3 ft open space (Home 2)',12,{b:1});
+   s+=`<path d="M${p(T.x0+.3)} ${p(50.9)}H${p(38.1)}V${p(55.4)}H${p(T.x0+.4)}" fill="none" stroke="#1d2733" stroke-width="1.4" marker-end="url(#ar)"/>`;
+   s+=text(34.8,52.7,'Home 3 stair',11,{b:1,halo:'#f3d09a'})+text(34.8,53.8,`${ft(T.w)} × ${ft(T.h)}`,10,{halo:'#f3d09a'})+text(30,54.1,'Home 3',9.5,{b:1})+text(30,55,'entry',9.5,{b:1})+text(41.6,63.6,'Wash',9.5)+text(40,48,'3 ft open space (Home 2)',12,{b:1});
    s+=text(25.5,12,'5 ft road',12.5,{b:1,r:-90})+text(25.5,26.5,'Internal road, 5 ft',12,{b:1,r:-90})+text(25.5,39,'Road to the stairs',11,{r:-90});}
   ENTRY[st.floor].forEach(q=>{s+=door(q);
     s+=`<path d="${q[0]=='H'&&q[1]>9?`M${p(q[2]+q[3]/2)} ${p(52.75)}l-6 -9h12z`:q[0]=='H'?`M${p(q[2]+q[3]/2)} ${p(5.75)}l-6 -9h12z`:q[1]==23?`M${p(23.3)} ${p(q[2]+q[3]/2)}l10 -6v12z`:`M${p(q[1]-.35)} ${p(q[2]+q[3]/2)}l-10 -6v12z`}" fill="#b3402f"/>`;
   });
   // Home names
   const tag=(x,y,t)=>`<g>${rect(x-3.1,y-.75,6.2,1.5,'fill="#1f5f8b" rx="3"')}${text(x,y,t,12,{b:1,c:'#fff'})}</g>`;
-  s+=tag(5.2,14.6,'HOME 1')+tag(34,16.95,'HOME 2')+tag(34.9,64,'HOME 3');
+  s+=tag(5.2,14.6,'HOME 1')+tag(33.9,37.6,'HOME 2')+tag(34,64,'HOME 3');
   if(st.dims){
     const X=(y,a)=>a.slice(1).forEach((q,i)=>s+=dim(a[i][0],y,q[0],y,q[1])),Y=(x,a)=>a.slice(1).forEach((q,i)=>s+=dim(x,a[i][0],x,q[0],q[1]));
     X(-.6,[[0],[1,"1'"],[23,"building 22'"],[28,"5'"],[52,"building 24'"],[53,"1'"]]);X(-4.6,[[0],[53,"North side: 53' = 23' + 5' + 25'"]]);
@@ -258,8 +261,8 @@ function side(){
   const n1=v=>(Math.round(v*10)/10).toLocaleString(),row=(a,b,c,t)=>`<tr${t?' class="t"':''}><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
   let h=HOMES.map(H=>`<section class="box"><h2>${H.name}: ${H.size}</h2>${H.bld?`<p class="sub" style="margin-bottom:6px">${H.bld}</p>`:''}<table>${H.rooms.map(q=>{const c=clear(H,q);return row(q[0],`${ft(c.w)} × ${ft(c.h)}`,n1(c.w*c.h)+' sft')}).join('')}${row('Clear inside','',n1(inside(H))+' sft',1)}${row('6 in walls','',n1(built(H)-inside(H))+' sft')}${row('Built area','',n1(built(H))+' sft',1)}</table></section>`).join('');
   const r4=(a,v,t)=>`<tr${t?' class="t"':''}><td>${a}</td>${v.map(q=>`<td>${q}</td>`).join('')}</tr>`,A3=[STAIR1,STAIR2,STAIR3],run=T=>T.treads*T.tread,three=f=>A3.map(f);
-  const midL=T=>T.y0?T.y0-T.y:T==STAIR3?T.x+T.w-T.x0-run(T):T.x0-T.x,len=T=>Math.max(T.w,T.h);
-  h+=`<section class="box"><h2>Stairs (clear sizes)</h2><table>${r4('',['Home 1','Home 2','Home 3'],1)}${r4('Runs',['north–south','north–south','east–west'])}${r4('Length',three(T=>ft(len(T))))}${r4('Width',three(T=>ft(Math.min(T.w,T.h))))}${r4('Area, sft',three(T=>n1(T.w*T.h)))}${r4('Flight width',three(T=>ft(T.flight)))}${r4('Flight length',three(T=>ft(run(T))))}${r4('Middle landing',three(T=>ft(midL(T))))}${r4('Entry',three(T=>ft(len(T)-midL(T)-run(T))))}</table><p class="sub" style="margin-top:8px">Each stair has 2 flights, 18 risers of 6.7 in and 16 treads of 9 in (10 in with a 1 in nosing), for a 10 ft floor height.</p></section>`;
+  const midL=T=>T.y0?T.y0-T.y:T.x+T.w-T.x0-run(T),len=T=>Math.max(T.w,T.h);
+  h+=`<section class="box"><h2>Stairs (clear sizes)</h2><table>${r4('',['Home 1','Home 2','Home 3'],1)}${r4('Runs',['north–south','east–west','east–west'])}${r4('Length',three(T=>ft(len(T))))}${r4('Width',three(T=>ft(Math.min(T.w,T.h))))}${r4('Area, sft',three(T=>n1(T.w*T.h)))}${r4('Flight width',three(T=>ft(T.flight)))}${r4('Flight length',three(T=>ft(run(T))))}${r4('Middle landing',three(T=>ft(midL(T))))}${r4('Entry',three(T=>ft(len(T)-midL(T)-run(T))))}</table><p class="sub" style="margin-top:8px">For a 10 ft floor height. Home 1: 18 risers of 6.7 in and 16 treads. Home 2 and Home 3: 16 risers of 7.5 in and 14 treads. All treads are 9 in (10 in with a 1 in nosing).</p></section>`;
   const B=HOMES.map(built),plot=PLOTS.map(poly),inRoad=poly(ROADPOLY);
   const gap=[plot[0]-B[0]-COWPATH,plot[1]-B[1],plot[2]-B[2]-OPENAREA],share=[plot[0]-COWPATH,plot[1],plot[2]],z=v=>v?n1(v):'–';
   h=`<section class="box"><h2>Land share of each home (sft)</h2><table>${r4('',['Home 1','Home 2','Home 3'],1)}${r4('Building',B.map(z))}${r4('Open gaps',gap.map(z))}${r4('West open space',['–','–',z(OPENAREA)])}${r4('Total',share.map(z),1)}${r4('In katha',share.map(v=>(v/720).toFixed(2)))}</table>
@@ -267,10 +270,10 @@ function side(){
   h+=`<section class="box"><h2>Stair and paths</h2><ul>
    <li>The 5 ft main road is taken from the north side only. After it, 1 ft is left open on every side.</li>
    <li>Home 1 has its own stair, running north to south, by the middle door on the internal road. A second door goes from the stair entry into the passage beside the dining hall. The stair has two flights about 3 ft wide, 18 risers of about 6.7 in (9 in each flight). On the ground floor, Home 1 also has a front door from the main road into Room 1 (living / guest).</li>
-   <li>A straight open space, 3 ft wide, separates Home 2 and Home 3. It is open to the sky and to the internal road, so it is easy to reach for cleaning. It belongs to Home 2 and is counted in Home 2. Home 2 has its own stair, running north to south, with its door on the internal road and a second door into its passage.</li>
+   <li>A straight open space, 3 ft wide, separates Home 2 and Home 3. It is open to the sky and to the internal road, so it is easy to reach for cleaning. It belongs to Home 2 and is counted in Home 2. Home 2 has its own stair, running east to west along its south wall, with its door on the internal road and a second door into its dining hall.</li>
    <li>Home 3 has its own stair, running east to west, with its door at the end of the internal road and a second door into the living room. This is also the main entrance of Home 3.</li>
-   <li>No stair is shared. All three stairs are the same type and size.</li>
-   <li>On the ground floor, Home 2 also has its own 3 ft front door from the 5 ft main road into Room 1 (living / guest). Upstairs there is a window in that place.</li>
+   <li>No stair is shared. All three stairs are the same type. The Home 2 stair (10'-9&quot;) and the Home 3 stair (11') are shorter, so they have fewer and slightly higher steps.</li>
+   <li>On the ground floor, Home 2 also has its own 3 ft front door from the 5 ft main road into Room 2 (living / guest), and a door from there to the passage and dining hall. Room 1 is a bedroom. The kitchen is beside Room 1. Upstairs there is a window in that place.</li>
    <li>The internal road is open to the sky and 5 ft wide all the way, up to the back path.</li>
    <li>Home 3 goes 2 ft into the old open space. It has two baths: Bath 1 beside Room 1 and Bath 2 beside Room 2. Both open from the living side, so neither is attached to a bedroom.</li>
    <li>A 3 ft path runs behind Home 1 to the west open space. That open space belongs to Home 3 and is counted in Home 3.</li>
